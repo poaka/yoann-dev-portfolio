@@ -1,0 +1,375 @@
+/**
+ * Structured project catalog for Yoann_DEV.
+ * Includes real GitHub repositories, live verified client platforms, and demonstration concepts.
+ */
+export const projectsData = [
+  {
+    id: 'fixerpro237',
+    title: 'FIXERPRO237',
+    category: 'mobile',
+    isConcept: false,
+    badgeText: {
+      fr: 'App Mobile & Web Réelle',
+      en: 'Production Mobile & Web App',
+    },
+    tagline: {
+      fr: 'Plateforme intelligente de mise en relation entre clients et artisans/techniciens qualifiés au Cameroun.',
+      en: 'Smart dispatch platform connecting clients with verified technicians and artisans across Cameroon.',
+    },
+    description: {
+      fr: "FIXERPRO237 est une plateforme complète (projet académique individuel et travaux techniques chez SEHT Inc.) conçue pour faciliter l'authentification, la création et le suivi de demandes de services avec des techniciens et artisans au Cameroun. L'écosystème associe une application mobile Flutter/Dart, un backend Node.js/Express relié à Supabase/PostgreSQL, ainsi qu'un portail web React.",
+      en: 'FIXERPRO237 is a full-stack service dispatch solution (individual academic capstone project and engineering work at SEHT Inc.) built for user authentication, service request creation, and dispatch management with qualified technicians in Cameroon. It pairs a Flutter/Dart mobile app, a Node.js/Express REST API backed by Supabase/PostgreSQL, and a React web portal.',
+    },
+    role: {
+      fr: 'Projet Académique Individuel & Contribution Mobile Flutter (SEHT Inc.)',
+      en: 'Individual Capstone Architecture & Flutter Mobile Engineering (SEHT Inc.)',
+    },
+    technologies: ['Flutter', 'Dart', 'Node.js', 'Express.js', 'Supabase', 'PostgreSQL', 'React JS'],
+    features: {
+      fr: [
+        'Authentification et espaces différenciés (Clients et Techniciens/Artisans)',
+        'Création, assignation et gestion complète des demandes de service',
+        'Géolocalisation et suivi d’intervention en temps réel sur carte',
+        'Portail web de présentation avec distribution directe de l’APK Android',
+        'Backend modulaire Node.js / Express connecté à Supabase / PostgreSQL',
+      ],
+      en: [
+        'Authentication and differentiated flows for customers and skilled technicians',
+        'Service request creation, dispatch matching, and status management',
+        'Geolocation and live GPS arrival tracking on interactive map',
+        'Public React showcase portal featuring direct Android APK download',
+        'Modular Node.js / Express backend powered by Supabase / PostgreSQL',
+      ],
+    },
+    deviceType: 'mobile',
+    image: '/projects/fixerpro237.webp',
+    imageFallback: '/projects/fixerpro237.jpg',
+    displayUrl: 'techconnect1-phi.vercel.app',
+    demoUrl: 'https://techconnect1-phi.vercel.app',
+    repoUrl: 'https://github.com/poaka/techconnect1',
+  },
+  {
+    id: 'desseevent',
+    title: 'DESSEEVENT',
+    category: 'web',
+    isConcept: false,
+    badgeText: {
+      fr: 'Projet Client En Ligne',
+      en: 'Live Client Website',
+    },
+    tagline: {
+      fr: 'Plateforme web sur-mesure pour une agence d’organisation d’événements premium à Kribi.',
+      en: 'Tailored luxury event planning platform and portfolio showcase built for a client in Kribi.',
+    },
+    description: {
+      fr: "DESSEEVENT (Déesse Event) est une plateforme web complète développée sous React 19 pour une agence événementielle basée à Kribi. Le site combine une vitrine éditoriale raffinée avec animations Framer Motion, une galerie interactive de réalisations, un formulaire de devis intelligent et un espace d’administration connecté à Supabase.",
+      en: 'DESSEEVENT (Déesse Event) is a modern React 19 platform built for an event planning agency in Kribi. It combines an editorial landing showcase with Framer Motion transitions, interactive portfolio galleries, smart quote inquiry forms, and a Supabase-powered admin workspace for managing events and client requests.',
+    },
+    role: {
+      fr: 'Design UI/UX, Développement React & Intégration Supabase',
+      en: 'UI/UX Design, React Engineering & Supabase Integration',
+    },
+    technologies: ['React JS', 'Tailwind CSS', 'Framer Motion', 'Supabase', 'Zustand', 'React Hook Form'],
+    features: {
+      fr: [
+        'Vitrine immersive des prestations et galerie photo événementielle',
+        'Demande de devis structurée avec validation React Hook Form',
+        'Dashboard d’administration protégé pour gérer services et réalisations',
+        'Navigation fluide, animations soignées et responsive multi-écrans',
+      ],
+      en: [
+        'Editorial services showcase and interactive event portfolio gallery',
+        'Structured booking and quote request form with strict validation',
+        'Protected admin dashboard for updating events and media via Supabase',
+        'Smooth scroll-driven animations and mobile-first responsiveness',
+      ],
+    },
+    deviceType: 'desktop',
+    image: '/projects/desseevent.webp',
+    imageFallback: '/projects/desseevent.jpg',
+    displayUrl: 'deesseevent.vercel.app',
+    demoUrl: 'https://deesseevent.vercel.app',
+    repoUrl: 'https://github.com/poaka/Deesseevent',
+  },
+  {
+    id: 'agrolink-cm',
+    title: 'AgroLink CM (MboaHarvest)',
+    category: 'mobile',
+    isConcept: false,
+    badgeText: {
+      fr: 'Projet Mobile Flutter & Supabase',
+      en: 'Flutter & Supabase Mobile Project',
+    },
+    tagline: {
+      fr: 'Solution de vente directe reliant les producteurs agricoles aux grossistes et acheteurs sans intermédiaires.',
+      en: 'Direct-sales agricultural platform connecting verified farmers directly with wholesalers without middlemen.',
+    },
+    description: {
+      fr: "Conçue et développée avec Flutter et Supabase, AgroLink (MboaHarvest) supprime les intermédiaires en permettant aux agriculteurs camerounais de vendre directement leurs produits agricoles aux grossistes, restaurants, hôtels et particuliers, avec suivi structuré des commandes.",
+      en: 'Designed and developed with Flutter and Supabase, AgroLink (MboaHarvest) eliminates supply-chain intermediaries by enabling Cameroonian farmers to list harvests and sell directly to wholesalers, restaurants, hotels, and households.',
+    },
+    role: {
+      fr: 'Conception & Développement Mobile Flutter / Supabase (SEHT Inc.)',
+      en: 'Mobile Architecture & Flutter / Supabase Engineering (SEHT Inc.)',
+    },
+    technologies: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'REST API', 'Mobile Money'],
+    features: {
+      fr: [
+        'Publication rapide des récoltes avec tarification en FCFA et unités locales',
+        'Parcours acheteur adapté aux particuliers, hôtels et grossistes',
+        'Suivi des commandes et intégration des flux Mobile Money locaux',
+        'Architecture modulaire Feature-First stricte pour haute maintenabilité',
+      ],
+      en: [
+        'Quick harvest listing with local unit pricing in XAF (FCFA)',
+        'Tailored ordering flows for retail buyers, hotels, and wholesalers',
+        'Order lifecycle tracking aligned with local Mobile Money workflows',
+        'Strict Feature-First Dart architecture for clean domain isolation',
+      ],
+    },
+    deviceType: 'mobile',
+    displayUrl: 'github.com/poaka/MboaHarvest',
+    demoUrl: '',
+    repoUrl: 'https://github.com/poaka/MboaHarvest',
+  },
+  {
+    id: 'taskflow',
+    title: 'TaskFlow',
+    category: 'web',
+    isConcept: false,
+    badgeText: {
+      fr: 'Projet GitHub Full-Stack',
+      en: 'GitHub Full-Stack Project',
+    },
+    tagline: {
+      fr: 'Application collaborative de gestion de tâches avec authentification sécurisée et Supabase RLS.',
+      en: 'Collaborative full-stack task management system powered by React, Express, and Supabase RLS.',
+    },
+    description: {
+      fr: "TaskFlow est une application web Full-Stack conçue pour la gestion rigoureuse de tâches et de productivité d'équipe. Le frontend React s'appuie sur Tailwind CSS et React Hook Form, connecté à un backend Node.js/Express ainsi qu'à PostgreSQL sur Supabase avec politiques Row-Level Security (RLS) garantissant l'isolation stricte des données par utilisateur.",
+      en: 'TaskFlow is a full-stack productivity web application focused on structured task tracking and team clarity. Its React + Tailwind CSS + React Hook Form interface communicates with a Node.js/Express service and Supabase PostgreSQL secured by strict Row-Level Security (RLS) user isolation policies.',
+    },
+    role: {
+      fr: 'Développement Full-Stack & Sécurité PostgreSQL RLS',
+      en: 'Full-Stack Development & PostgreSQL RLS Security',
+    },
+    technologies: ['React JS', 'Tailwind CSS', 'React Hook Form', 'Node.js', 'Express.js', 'Supabase RLS'],
+    features: {
+      fr: [
+        'Tableau interactif des tâches par statut et niveau de priorité',
+        'Authentification sécurisée et isolation stricte par Row-Level Security',
+        'Formulaires validés en temps réel avec retours visuels fluides',
+        'API REST modulaire Node.js / Express prête pour la montée en charge',
+      ],
+      en: [
+        'Interactive task board filtered by completion status and priority',
+        'Authenticated data isolation enforced via PostgreSQL Row-Level Security',
+        'Schema-validated task creation forms with instant UI feedback',
+        'Modular Node.js & Express REST endpoints built for scalability',
+      ],
+    },
+    deviceType: 'desktop',
+    displayUrl: 'github.com/poaka/taskflow',
+    demoUrl: '',
+    repoUrl: 'https://github.com/poaka/taskflow',
+  },
+  {
+    id: 'job-app',
+    title: 'Job-App Locator',
+    category: 'web',
+    isConcept: false,
+    badgeText: {
+      fr: 'Projet GitHub Web & API PHP',
+      en: 'GitHub Web & PHP API Project',
+    },
+    tagline: {
+      fr: 'Application web géolocalisée pour trouver et contacter des techniciens qualifiés à proximité.',
+      en: 'Location-based web platform matching users with verified local technicians via PHP & MySQL.',
+    },
+    description: {
+      fr: "Job-App est une application web orientée services de proximité reliant les particuliers aux artisans vérifiés selon leur zone géographique. Développée avec React JS (Vite) côté interface et une API REST dédiée en PHP adossée à une base relationnelle MySQL.",
+      en: 'Job-App is a location-aware web platform bridging households and nearby skilled tradespeople. Engineered with a fast React JS (Vite) single-page interface communicating with a structured PHP REST backend and MySQL relational database.',
+    },
+    role: {
+      fr: 'Frontend React (Vite) & API REST PHP / MySQL',
+      en: 'React (Vite) Frontend & PHP / MySQL REST API',
+    },
+    technologies: ['React JS', 'Vite', 'PHP REST API', 'MySQL', 'Geolocation'],
+    features: {
+      fr: [
+        'Filtrage multicritères par spécialité technique et localisation',
+        'Fiches détaillées de prestataires avec coordonnées vérifiées',
+        'Endpoints REST structurés en PHP avec requêtes MySQL optimisées',
+        'Interface réactive compilée avec Vite pour un chargement instantané',
+      ],
+      en: [
+        'Multi-criteria filtering by technical specialty and district',
+        'Structured technician profile cards with availability indicators',
+        'Clean PHP REST API endpoints paired with relational MySQL storage',
+        'Fast Vite-bundled React UI engineered for mobile & desktop browsers',
+      ],
+    },
+    deviceType: 'desktop',
+    displayUrl: 'github.com/poaka/job-app',
+    demoUrl: '',
+    repoUrl: 'https://github.com/poaka/job-app',
+  },
+  {
+    id: 'mysharp',
+    title: 'MYSHARP',
+    category: 'mobile',
+    isConcept: false,
+    badgeText: {
+      fr: 'Application Mobile Flutter',
+      en: 'Flutter Mobile App',
+    },
+    tagline: {
+      fr: 'Application centralisant les codes USSD des opérateurs MTN, Orange et Nexttel au Cameroun avec génération de QR codes.',
+      en: 'Mobile app centralizing USSD codes from MTN, Orange, and Nexttel in Cameroon with built-in QR code generation.',
+    },
+    description: {
+      fr: "MYSHARP est une application mobile développée sous Flutter/Dart lors de mon expérience chez SEHT Inc. Elle regroupe et organise de manière claire l'ensemble des codes USSD des opérateurs mobiles au Cameroun (MTN, Orange, Nexttel), tout en intégrant une navigation fluide et la génération instantanée de QR codes.",
+      en: 'MYSHARP is a Flutter/Dart mobile application built during my work at SEHT Inc. that brings together and organizes USSD shortcodes from MTN, Orange, and Nexttel across Cameroon, pairing intuitive navigation with instant QR code generation.',
+    },
+    role: {
+      fr: 'Développement Flutter : Navigation, Codes USSD & QR Codes',
+      en: 'Flutter Engineering: Navigation, USSD Directory & QR Generation',
+    },
+    technologies: ['Flutter', 'Dart', 'USSD Services', 'QR Code Generator', 'Mobile UI/UX'],
+    features: {
+      fr: [
+        'Centralisation des codes USSD MTN, Orange et Nexttel au Cameroun',
+        'Organisation thématique (forfaits internet, Mobile Money, transferts, appels)',
+        'Navigation mobile rapide, intuitive et accessible hors connexion',
+        'Génération et partage instantané de QR codes depuis les actions fréquentes',
+      ],
+      en: [
+        'Centralized USSD shortcode directory for MTN, Orange, and Nexttel Cameroon',
+        'Structured grouping by Mobile Money, data bundles, voice plans, and utilities',
+        'Fast offline-ready Flutter navigation tailored for daily mobile workflows',
+        'Instant QR code generation and sharing for quick dial and payment flows',
+      ],
+    },
+    deviceType: 'mobile',
+    displayUrl: 'mysharp.cm',
+    demoUrl: '',
+    repoUrl: 'https://github.com/poaka',
+  },
+  {
+    id: 'saas-analytics-dashboard',
+    title: 'SaaS Analytics Dashboard',
+    category: 'concepts',
+    isConcept: true,
+    badgeText: {
+      fr: 'Concept de démonstration',
+      en: 'Demonstration Concept',
+    },
+    tagline: {
+      fr: 'Tableau de bord interactif pour la visualisation de métriques SaaS et KPIs métier.',
+      en: 'Interactive analytics dashboard for monitoring SaaS metrics, MRR, and business KPIs.',
+    },
+    description: {
+      fr: "Projet de démonstration présentant l'architecture d'un dashboard analytique moderne : graphiques interactifs, filtrage temporel, gestion de rôles et bascule instantanée entre modes sombre et clair.",
+      en: 'Demonstration concept showcasing modern SaaS telemetry architecture: interactive revenue charts, date-range segmentation, role-based access views, and adaptive dark/light themes.',
+    },
+    role: {
+      fr: 'Architecture logicielle & Design UI/UX',
+      en: 'Software Architecture & UI/UX Design',
+    },
+    technologies: ['React JS', 'Tailwind CSS', 'Data Visualization', 'Zustand'],
+    features: {
+      fr: [
+        'Visualisation temps réel des revenus (MRR) et de la rétention',
+        'Tableaux de données interactifs avec tri et pagination',
+        'Grille Bento adaptative avec transitions animées',
+      ],
+      en: [
+        'Real-time MRR, churn, and cohort engagement visualization',
+        'Interactive data grids with column sorting and pagination',
+        'Responsive Bento layout with fluid Framer Motion transitions',
+      ],
+    },
+    deviceType: 'desktop',
+    displayUrl: 'analytics.saas-concept.io',
+    demoUrl: '',
+    repoUrl: '',
+  },
+  {
+    id: 'ecommerce-platform',
+    title: 'E-commerce Platform',
+    category: 'concepts',
+    isConcept: true,
+    badgeText: {
+      fr: 'Concept de démonstration',
+      en: 'Demonstration Concept',
+    },
+    tagline: {
+      fr: 'Boutique en ligne moderne avec catalogue filtrable, panier persistant et checkout optimisé.',
+      en: 'Modern digital storefront featuring multi-attribute filtering, persistent cart, and streamlined checkout.',
+    },
+    description: {
+      fr: "Concept d'application e-commerce axé sur la conversion et l'accessibilité : recherche instantanée, filtres par attributs, tiroir de panier persistant et parcours de commande optimisé pour Mobile Money & carte bancaire.",
+      en: 'Conversion-focused e-commerce storefront concept featuring instant search, multi-facet category filters, a persistent sliding cart drawer, and checkout ergonomics adapted for both cards and Mobile Money.',
+    },
+    role: {
+      fr: 'Développement Full-Stack & Ergonomie UX',
+      en: 'Full-Stack Engineering & UX Ergonomics',
+    },
+    technologies: ['React JS', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+    features: {
+      fr: [
+        'Filtres instantanés par catégorie, prix et disponibilité stock',
+        'Panier latéral persistant avec calcul dynamique des frais',
+        'Ergonomie tactile soignée pour les acheteurs sur smartphone',
+      ],
+      en: [
+        'Instant faceted filtering by category, price, and inventory',
+        'Persistent sliding cart drawer with real-time total calculation',
+        'Thumb-friendly mobile shopping journey for high conversion',
+      ],
+    },
+    deviceType: 'desktop',
+    displayUrl: 'store.commerce-concept.io',
+    demoUrl: '',
+    repoUrl: '',
+  },
+  {
+    id: 'business-management-system',
+    title: 'Business Management System',
+    category: 'concepts',
+    isConcept: true,
+    badgeText: {
+      fr: 'Concept de démonstration',
+      en: 'Demonstration Concept',
+    },
+    tagline: {
+      fr: 'Système de gestion interne pour PME : facturation, suivi des stocks et relation client (CRM).',
+      en: 'Internal ERP & CRM concept for SMEs covering invoicing, stock alerts, and client workflows.',
+    },
+    description: {
+      fr: "Concept de progiciel de gestion intégré conçu pour les PME : gestion automatisée des stocks avec alertes de seuil, émission de devis et factures PDF, suivi CRM et journalisation des actions utilisateurs.",
+      en: 'Comprehensive SME business management concept: automated inventory replenishment alerts, quote-to-invoice generation, lightweight CRM pipelines, and permissioned activity audit logs.',
+    },
+    role: {
+      fr: 'Architecture logicielle & Conception Backend',
+      en: 'Software Architecture & Backend Modeling',
+    },
+    technologies: ['React JS', 'Express.js', 'PostgreSQL', 'Tailwind CSS'],
+    features: {
+      fr: [
+        'Cycle complet du devis à la facture avec suivi des paiements',
+        'Suivi multi-dépôts des stocks avec alertes automatiques',
+        'Contrôle d’accès par rôle (RBAC) et historique d’audit',
+      ],
+      en: [
+        'End-to-end quote-to-invoice lifecycle and payment status tracking',
+        'Inventory monitoring with automated low-stock thresholds',
+        'Role-based access control (RBAC) and detailed audit trails',
+      ],
+    },
+    deviceType: 'desktop',
+    displayUrl: 'erp.business-concept.io',
+    demoUrl: '',
+    repoUrl: '',
+  },
+];
