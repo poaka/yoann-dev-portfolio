@@ -39,9 +39,15 @@ export const ProjectMockup = ({ project, size = 'card' }) => {
             <span className="text-[9px] sm:text-[10px] font-mono text-slate-400 truncate max-w-[180px] sm:max-w-xs">
               {project.displayUrl || project.title}
             </span>
-            <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold uppercase">
-              LIVE
-            </span>
+            {project.demoUrl ? (
+              <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold uppercase">
+                LIVE
+              </span>
+            ) : (
+              <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 font-bold uppercase">
+                {project.deviceType === 'mobile' ? 'APP' : 'CODE'}
+              </span>
+            )}
           </div>
 
           {/* Real Application Screenshot */}
@@ -73,7 +79,63 @@ export const ProjectMockup = ({ project, size = 'card' }) => {
     );
   }
 
-  // 2. Mobile Case: AgroLink CM (MboaHarvest)
+  // 2. Full-Stack Group Case: AgroLink (Mobile + API + Web Monorepo)
+  if (project.id === 'agrolink') {
+    return (
+      <div
+        className={`relative w-full ${heightClass} bg-gradient-to-br from-[#082018] to-[#050A14] p-4 flex flex-col justify-center overflow-hidden rounded-t-2xl`}
+      >
+        <div className="relative w-full h-full bg-slate-950 rounded-xl border border-emerald-900/60 shadow-2xl flex flex-col overflow-hidden">
+          <div className="h-7 bg-slate-900 border-b border-slate-800 px-3 flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-red-500/80" />
+              <span className="w-2 h-2 rounded-full bg-amber-500/80" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
+            </div>
+            <span className="text-[9px] font-mono text-slate-400">{project.displayUrl}</span>
+            <Sprout className="w-3 h-3 text-emerald-400" />
+          </div>
+
+          <div className="p-3.5 flex-1 bg-gradient-to-b from-[#0C1D17] to-[#070B14] flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <Sprout className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-xs font-bold font-sans text-white">AgroLink Monorepo</span>
+              </div>
+              <span className="text-[8px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">
+                CI / CD
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 my-2">
+              <div className="p-2 rounded-lg bg-slate-900/90 border border-emerald-800/40 space-y-1">
+                <span className="text-[8px] font-mono text-emerald-400 font-bold block">mobile/</span>
+                <span className="text-[8px] text-slate-300 block">Flutter</span>
+                <span className="text-[7px] text-slate-500 block">Riverpod</span>
+              </div>
+              <div className="p-2 rounded-lg bg-slate-900/90 border border-blue-800/40 space-y-1">
+                <span className="text-[8px] font-mono text-blue-400 font-bold block">api/</span>
+                <span className="text-[8px] text-slate-300 block">Express 5</span>
+                <span className="text-[7px] text-slate-500 block">JWT • SQLite</span>
+              </div>
+              <div className="p-2 rounded-lg bg-slate-900/90 border border-cyan-800/40 space-y-1">
+                <span className="text-[8px] font-mono text-cyan-400 font-bold block">web/</span>
+                <span className="text-[8px] text-slate-300 block">React 19</span>
+                <span className="text-[7px] text-slate-500 block">Vite • Axios</span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between text-[8px] text-slate-500 font-mono">
+              <span>Supabase + REST API</span>
+              <span className="text-emerald-400 font-bold">Team Repo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 3. Mobile Case: AgroLink CM (MboaHarvest)
   if (project.id === 'agrolink-cm') {
     return (
       <div

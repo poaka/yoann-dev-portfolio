@@ -135,6 +135,90 @@ export const projectsData = [
     repoUrl: 'https://github.com/poaka/digital-kartel-academy',
   },
   {
+    id: 'tchon-mobile',
+    title: 'TchOn Mobile',
+    category: 'mobile',
+    isConcept: false,
+    badgeText: {
+      fr: 'Application Mobile IA',
+      en: 'AI Mobile Application',
+    },
+    tagline: {
+      fr: 'Assistant pédagogique IA mobile conçu pour les enseignants : fiches de cours, examens et export réel Word/Markdown/PDF.',
+      en: 'Intelligent AI teaching assistant mobile app for lesson planning, exam creation, and real Word/Markdown/PDF export.',
+    },
+    description: {
+      fr: "TchOn est une application mobile (Android & iOS) pensée autour des vrais workflows enseignants. Plutôt qu'un simple chatbot, elle permet de demander des fiches de cours ou des évaluations et génère de vrais fichiers exploitables (Word, Markdown, PDF), organisés dans des espaces de travail (Workspaces) avec historique et tâches planifiées.",
+      en: 'TchOn is an Android & iOS mobile AI assistant built around real teaching workflows. Instead of returning a wall of chat text, it generates actual usable Word, Markdown, and PDF files organized inside structured Workspaces alongside conversation history and scheduled tasks.',
+    },
+    role: {
+      fr: 'Développement & Conception Mobile (Collaboration GitHub)',
+      en: 'Mobile Engineering & UI Collaboration (GitHub)',
+    },
+    technologies: ['Android & iOS', 'AI Assistant', 'Word / Markdown / PDF', 'Workspaces', 'Scheduled Tasks'],
+    features: {
+      fr: [
+        'Assistant conversationnel IA dédié aux enseignants et à la préparation de cours',
+        'Génération et téléchargement de vrais documents (Word, Markdown, PDF)',
+        'Gestion de fichiers et historiques centralisés dans des Workspaces dédiés',
+        'Navigation latérale légère, recherche rapide et tâches planifiées',
+      ],
+      en: [
+        'Conversational AI assistant tailored for teachers and lesson planning',
+        'Real downloadable document generation in Word, Markdown, and PDF formats',
+        'Dedicated Workspace file management to organize and reuse teaching assets',
+        'Lightweight navigation drawer with quick search and scheduled tasks',
+      ],
+    },
+    deviceType: 'mobile',
+    image: '/projects/tchon-mobile.webp',
+    imageFallback: '/projects/tchon-mobile.jpg',
+    displayUrl: 'github.com/LimaJuni/TchOn_Mobile',
+    demoUrl: '',
+    repoUrl: 'https://github.com/LimaJuni/TchOn_Mobile',
+  },
+  {
+    id: 'agrolink',
+    title: 'AgroLink (Full-Stack)',
+    category: 'web',
+    isConcept: false,
+    badgeText: {
+      fr: 'Projet de Groupe Full-Stack',
+      en: 'Full-Stack Group Project',
+    },
+    tagline: {
+      fr: 'Plateforme agricole multi-support (Mobile Flutter, API Node.js/Express & Web React) reliant producteurs et acheteurs.',
+      en: 'Multi-platform agricultural marketplace (Flutter mobile, Node.js/Express API & React web) connecting farmers and buyers.',
+    },
+    description: {
+      fr: "AgroLink est un projet collaboratif complet combinant une application mobile Flutter (Riverpod, GoRouter, Dio, Flutter Secure Storage), une API REST Node.js/Express 5 connectée à SQLite et Supabase avec authentification JWT et journalisation Winston, ainsi qu'une interface web React 19 (Vite, Axios, React Router).",
+      en: 'AgroLink is a full-stack collaborative platform combining a Flutter mobile app (Riverpod, GoRouter, Dio, Flutter Secure Storage), a Node.js/Express 5 REST API backed by SQLite and Supabase with JWT authentication and Winston logging, and a React 19 web client (Vite, Axios, React Router).',
+    },
+    role: {
+      fr: 'Développement Collaboratif Full-Stack (Mobile, API & Web)',
+      en: 'Collaborative Full-Stack Engineering (Mobile, API & Web)',
+    },
+    technologies: ['Flutter', 'Riverpod', 'React JS', 'Express.js', 'Supabase', 'SQLite', 'JWT'],
+    features: {
+      fr: [
+        'Architecture monorepo structurée en 3 modules : mobile/, api/ et web/',
+        'Application mobile Flutter avec Riverpod, GoRouter, Dio et stockage sécurisé',
+        'API REST Express 5 (auth JWT, bcrypt, contrôleurs produits/commandes/messages)',
+        'Pipeline CI GitHub Actions et interface web React 19 / Vite',
+      ],
+      en: [
+        'Clean monorepo split into three modules: mobile/, api/, and web/',
+        'Flutter mobile client built with Riverpod, GoRouter, Dio, and secure storage',
+        'Express 5 REST API with JWT auth, bcrypt, products/orders/messaging endpoints',
+        'GitHub Actions CI workflow paired with a React 19 / Vite web interface',
+      ],
+    },
+    deviceType: 'desktop',
+    displayUrl: 'github.com/poaka/Agrolink',
+    demoUrl: '',
+    repoUrl: 'https://github.com/poaka/Agrolink',
+  },
+  {
     id: 'agrolink-cm',
     title: 'AgroLink CM (MboaHarvest)',
     category: 'mobile',
