@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ExternalLink,
   Github,
+  Gitlab,
   CheckCircle2,
   MessageSquare,
   Layers,
@@ -45,6 +46,9 @@ export const ProjectDetailPage = () => {
       : `Hello Yoann, I saw your project "${project.title}" on your portfolio and I would like to discuss it.`;
 
   const projectWhatsAppUrl = getWhatsAppLink(currentLang, projectWhatsAppMsg);
+  const isGitlabRepo = project.repoUrl?.includes('gitlab.com');
+  const RepoIcon = isGitlabRepo ? Gitlab : Github;
+  const repoLinkLabel = isGitlabRepo ? t('projects.gitlabLinkLabel') : t('projects.githubLinkLabel');
 
   return (
     <article className="py-12 md:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -166,10 +170,10 @@ export const ProjectDetailPage = () => {
                   <Button
                     variant="outline"
                     size="md"
-                    icon={Github}
+                    icon={RepoIcon}
                     className="w-full justify-center"
                   >
-                    {t('projects.githubLinkLabel')}
+                    {repoLinkLabel}
                   </Button>
                 </a>
               )}

@@ -92,6 +92,49 @@ export const projectsData = [
     repoUrl: 'https://github.com/poaka/Deesseevent',
   },
   {
+    id: 'digital-kartel-academy',
+    title: 'Digital Kartel Academy',
+    category: 'web',
+    isConcept: false,
+    badgeText: {
+      fr: 'Plateforme Web En Ligne',
+      en: 'Live Web Platform',
+    },
+    tagline: {
+      fr: 'Plateforme vitrine et d’inscription pour un centre de formation pratique aux métiers du digital à Yaoundé et Douala.',
+      en: 'Showcase and enrollment web platform for a practical digital skills training academy in Yaoundé and Douala.',
+    },
+    description: {
+      fr: "Digital Kartel Academy (DKA) est une plateforme web complète développée sous React 19, Vite et Tailwind CSS v4 selon une architecture MVC. Elle présente les 8 modules de formation pratique (Marketing Digital, Community Management, E-Commerce, Création de Contenus, Montage Vidéo, Graphisme, Entrepreneuriat Web et SEO), les formules de paiement échelonné, une vitrine vidéo, un formulaire d’inscription relié à WhatsApp et un SEO avancé (Schema.org LocalBusiness).",
+      en: 'Digital Kartel Academy (DKA) is a full web platform built with React 19, Vite, and Tailwind CSS v4 following an MVC architecture. It showcases 8 hands-on digital training tracks (Digital Marketing, Community Management, E-Commerce, Content Creation, Video Editing, Graphic Design, Web Entrepreneurship, and SEO), installment pricing plans, a video showcase, a WhatsApp-integrated enrollment form, and structured LocalBusiness SEO.',
+    },
+    role: {
+      fr: 'Développement Frontend React, Architecture MVC & SEO Local',
+      en: 'React Frontend Engineering, MVC Architecture & Local SEO',
+    },
+    technologies: ['React JS', 'Vite', 'Tailwind CSS', 'React Router', 'Lucide React', 'Schema.org SEO'],
+    features: {
+      fr: [
+        'Catalogue structuré des 8 modules de formation pratique aux métiers du digital',
+        'Présentation des offres et paiements en 1 à 3 tranches (Yaoundé & Douala)',
+        'Vitrine média intégrée et parcours d’inscription relié à WhatsApp',
+        'Balisage SEO Schema.org LocalBusiness, métadonnées dynamiques et routage Vercel SPA',
+      ],
+      en: [
+        'Structured catalog of 8 practical digital career training modules',
+        'Flexible pricing overview supporting 1 to 3 installment plans (Yaoundé & Douala)',
+        'Integrated video showcase and WhatsApp-powered enrollment contact flow',
+        'Schema.org LocalBusiness SEO, dynamic per-page metadata, and Vercel SPA routing',
+      ],
+    },
+    deviceType: 'desktop',
+    image: '/projects/digital-kartel-academy.webp',
+    imageFallback: '/projects/digital-kartel-academy.jpg',
+    displayUrl: 'digital-kartel-academy.vercel.app',
+    demoUrl: 'https://digital-kartel-academy.vercel.app',
+    repoUrl: 'https://github.com/poaka/digital-kartel-academy',
+  },
+  {
     id: 'agrolink-cm',
     title: 'AgroLink CM (MboaHarvest)',
     category: 'mobile',
@@ -251,9 +294,9 @@ export const projectsData = [
       ],
     },
     deviceType: 'mobile',
-    displayUrl: 'mysharp.cm',
+    displayUrl: 'gitlab.com/thebrains3/mysharps/mobile',
     demoUrl: '',
-    repoUrl: 'https://github.com/poaka',
+    repoUrl: 'https://gitlab.com/thebrains3/mysharps/mobile',
   },
   {
     id: 'saas-analytics-dashboard',

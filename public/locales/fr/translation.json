@@ -117,6 +117,7 @@
     "viewDetails": "Voir le projet : {{title}}",
     "liveDemo": "Voir en ligne",
     "sourceCode": "Code GitHub",
+    "sourceCodeGitlab": "Code GitLab",
     "demoBadge": "Concept de démonstration",
     "clientBadge": "Projet Réel / GitHub",
     "keyFeatures": "Fonctionnalités clés",
@@ -128,6 +129,7 @@
     "overviewTitle": "Présentation & Objectifs",
     "discussProject": "Discuter de ce projet",
     "githubLinkLabel": "Voir le dépôt GitHub",
+    "gitlabLinkLabel": "Voir le dépôt GitLab",
     "liveLinkLabel": "Visiter le site déployé",
     "allGithubCta": "Voir tous mes dépôts sur GitHub",
     "projectInfo": "Informations du projet"

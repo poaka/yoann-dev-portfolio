@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowUpRight, Github, ExternalLink, Smartphone, Globe } from 'lucide-react';
+import { ArrowUpRight, Github, Gitlab, ExternalLink, Smartphone, Globe } from 'lucide-react';
 import { SpotlightCard } from '../../../shared/components/ui/SpotlightCard';
 import { Button } from '../../../shared/components/ui/Button';
 import { ProjectMockup } from './ProjectMockup';
@@ -9,6 +9,9 @@ import { ProjectMockup } from './ProjectMockup';
 export const ProjectCard = ({ project }) => {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language?.startsWith('en') ? 'en' : 'fr';
+  const isGitlabRepo = project.repoUrl?.includes('gitlab.com');
+  const RepoIcon = isGitlabRepo ? Gitlab : Github;
+  const repoLabel = isGitlabRepo ? t('projects.sourceCodeGitlab') : t('projects.sourceCode');
 
   return (
     <SpotlightCard className="flex flex-col h-full group" hoverEffect={false}>
@@ -111,11 +114,11 @@ export const ProjectCard = ({ project }) => {
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              title={t('projects.sourceCode')}
-              aria-label={`${project.title} — ${t('projects.sourceCode')}`}
+              title={repoLabel}
+              aria-label={`${project.title} — ${repoLabel}`}
               className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-900 dark:hover:border-white text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors"
             >
-              <Github className="w-4 h-4" />
+              <RepoIcon className="w-4 h-4" />
             </a>
           )}
         </div>
