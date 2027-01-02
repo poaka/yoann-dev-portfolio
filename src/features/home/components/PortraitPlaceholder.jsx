@@ -2,7 +2,6 @@ import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   m,
-  AnimatePresence,
   useMotionValue,
   useSpring,
   useTransform,
@@ -49,10 +48,6 @@ export const PortraitPlaceholder = ({ className = '' }) => {
     mouseY.set(0.5);
   };
 
-  const currentPortraitWebp = photoStyle === 'executive' ? '/portrait.webp' : '/portrait-casual.webp';
-  const currentPortraitJpg = photoStyle === 'executive' ? '/portrait.jpg' : '/portrait-casual.jpg';
-  const currentPortraitBase = photoStyle === 'executive' ? '/portrait' : '/portrait-casual';
-
   const toggleStyle = () => {
     setPhotoStyle((prev) => (prev === 'executive' ? 'casual' : 'executive'));
   };
@@ -96,23 +91,26 @@ export const PortraitPlaceholder = ({ className = '' }) => {
             <div className="relative w-full h-full rounded-[1.72rem] bg-white dark:bg-[#0B1324] p-2 overflow-hidden">
               {!imageError ? (
                 <div className="relative w-full h-full rounded-[1.35rem] overflow-hidden bg-slate-900">
-                  <AnimatePresence mode="wait">
-                    <m.picture
-                      key={photoStyle}
-                      initial={{ opacity: 0.35, scale: 1.05 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0.35, scale: 0.97 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="block w-full h-full"
-                    >
+                  {/* Stack both pictures so switching is instant, smooth, and 100% reliable */}
+                  <m.div
+                    initial={false}
+                    animate={{
+                      opacity: photoStyle === 'executive' ? 1 : 0,
+                      scale: photoStyle === 'executive' ? 1 : 1.04,
+                    }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    aria-hidden={photoStyle !== 'executive'}
+                    className="absolute inset-0 w-full h-full"
+                  >
+                    <picture className="block w-full h-full">
                       <source
                         type="image/avif"
-                        srcSet={`${currentPortraitBase}-384.avif 384w, ${currentPortraitBase}-640.avif 640w`}
+                        srcSet="/portrait-384.avif 384w, /portrait-640.avif 640w"
                         sizes="(max-width: 639px) 256px, (max-width: 1023px) 320px, 344px"
                       />
-                      <source srcSet={currentPortraitWebp} type="image/webp" />
+                      <source srcSet="/portrait.webp" type="image/webp" />
                       <img
-                        src={currentPortraitJpg}
+                        src="/portrait.jpg"
                         width={1254}
                         height={1254}
                         alt={
@@ -125,14 +123,47 @@ export const PortraitPlaceholder = ({ className = '' }) => {
                         loading="eager"
                         fetchPriority="high"
                       />
-                    </m.picture>
-                  </AnimatePresence>
+                    </picture>
+                  </m.div>
+
+                  <m.div
+                    initial={false}
+                    animate={{
+                      opacity: photoStyle === 'casual' ? 1 : 0,
+                      scale: photoStyle === 'casual' ? 1 : 1.04,
+                    }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    aria-hidden={photoStyle !== 'casual'}
+                    className="absolute inset-0 w-full h-full"
+                  >
+                    <picture className="block w-full h-full">
+                      <source
+                        type="image/avif"
+                        srcSet="/portrait-casual-384.avif 384w, /portrait-casual-640.avif 640w"
+                        sizes="(max-width: 639px) 256px, (max-width: 1023px) 320px, 344px"
+                      />
+                      <source srcSet="/portrait-casual.webp" type="image/webp" />
+                      <img
+                        src="/portrait-casual.jpg"
+                        width={1254}
+                        height={1254}
+                        alt={
+                          currentLang === 'fr'
+                            ? `Portrait décontracté de ${personalInfo.name}`
+                            : `Casual portrait of ${personalInfo.name}`
+                        }
+                        onError={() => setImageError(true)}
+                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                        loading="eager"
+                      />
+                    </picture>
+                  </m.div>
 
                   {/* Dynamic Cursor Glossy Sheen */}
                   {!prefersReducedMotion && (
                     <m.div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                      className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
                       style={{
                         opacity: isHovered ? 0.55 : 0,
                         background: sheenBackground,
@@ -140,18 +171,22 @@ export const PortraitPlaceholder = ({ className = '' }) => {
                     />
                   )}
 
-                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050A14]/80 via-[#050A14]/25 to-transparent pointer-events-none" />
+                  <div className="absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-[#050A14]/80 via-[#050A14]/25 to-transparent pointer-events-none" />
 
                   {/* Style Switch Button */}
                   <m.button
+                    type="button"
                     whileHover={{ scale: 1.07 }}
                     whileTap={{ scale: 0.92 }}
-                    onClick={toggleStyle}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleStyle();
+                    }}
                     title={t('hero.portraitToggleTitle')}
                     aria-label={`${
                       photoStyle === 'executive' ? t('hero.portraitStyleStudio') : t('hero.portraitStyleCasual')
                     } — ${t('hero.portraitToggleTitle')}`}
-                    className="absolute top-3 right-3 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050A14]/75 hover:bg-[#050A14]/95 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono shadow-lg cursor-pointer"
+                    className="absolute top-3 right-3 z-30 pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050A14]/80 hover:bg-[#050A14] backdrop-blur-md border border-white/25 text-white text-[11px] font-mono shadow-lg cursor-pointer"
                   >
                     <m.span
                       animate={{ rotate: photoStyle === 'executive' ? 0 : 180 }}
@@ -172,7 +207,7 @@ export const PortraitPlaceholder = ({ className = '' }) => {
                     initial={{ y: 12, opacity: 0.85 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#050A14]/75 backdrop-blur-md border border-white/15 text-white shadow-lg"
+                    className="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#050A14]/75 backdrop-blur-md border border-white/15 text-white shadow-lg"
                   >
                     <span className="flex items-center gap-2 text-xs font-medium">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
