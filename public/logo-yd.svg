@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80" role="img" aria-label="Yoann_DEV logo <Yd/>">
+  <defs>
+    <linearGradient id="ydBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="ydBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#050A14"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="232" height="72" rx="18" fill="url(#ydBg)" stroke="url(#ydBorder)" stroke-width="3"/>
+  <text x="120" y="53" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="800" letter-spacing="-1">
+    <tspan fill="#60A5FA">&lt;</tspan><tspan fill="#F8FAFC">Yd</tspan><tspan fill="#22D3EE">/&gt;</tspan>
+  </text>
+</svg>

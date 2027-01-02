@@ -1,9 +1,10 @@
-export const SITE_URL = 'https://TON-DOMAINE.com';
-export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
-export const OG_IMAGE_ALT = 'Portfolio de Yoann, développeur web et mobile à Yaoundé, Cameroun';
+import { SITE_URL, OG_IMAGE_URL, OG_IMAGE_ALT } from '../config/site.js';
+
+export { SITE_URL, OG_IMAGE_URL, OG_IMAGE_ALT };
 
 export const seoPages = [
   { path: '/', title: 'Développeur web et mobile à Yaoundé | Yoann, Cameroun', description: 'Développeur web et mobile à Yaoundé, je conçois des sites et applications pour les entreprises au Cameroun. Découvrez mes projets, services et compétences.', type: 'website' },
+  { path: '/projects', title: 'Tous mes projets web et mobile | Yoann_DEV', description: 'Parcourez l’ensemble des projets web, mobile et full-stack réalisés par Yoann à Yaoundé : Flutter, React, Node.js, Supabase et PostgreSQL.', type: 'website' },
   { path: '/projects/fixerpro237', title: 'FIXERPRO237 : application mobile au Cameroun | Yoann', description: 'Découvrez FIXERPRO237, application mobile de mise en relation entre clients et techniciens au Cameroun, conçue avec Flutter, React et Supabase par Yoann.', type: 'website' },
   { path: '/projects/desseevent', title: 'DESSEEVENT : site web événementiel à Kribi | Yoann', description: 'Découvrez DESSEEVENT, site web réalisé pour une agence événementielle à Kribi : vitrine, galerie et demande de devis conçues par Yoann au Cameroun.', type: 'website' },
   { path: '/projects/digital-kartel-academy', title: 'Digital Kartel Academy : plateforme de formation | Yoann', description: 'Découvrez Digital Kartel Academy, site web React et Tailwind CSS pour un centre de formation digitale à Yaoundé et Douala conçu par Yoann au Cameroun.', type: 'website' },

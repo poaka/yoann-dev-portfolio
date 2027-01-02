@@ -94,6 +94,18 @@ try {
     await writeFile(output, html, 'utf8');
     console.log(`Prerendered ${page.path} -> ${path.relative(dist, output)}`);
   }
+
+  // Generate sitemap.xml and robots.txt in dist/ from the single SITE_URL source
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${seo.seoPages
+    .map((page) => `  <url><loc>${escapeHtml(`${seo.SITE_URL}${page.path}`)}</loc></url>`)
+    .join('\n')}\n</urlset>\n`;
+  await writeFile(path.join(dist, 'sitemap.xml'), sitemapXml, 'utf8');
+  await writeFile(
+    path.join(dist, 'robots.txt'),
+    `User-agent: *\nAllow: /\n\nSitemap: ${seo.SITE_URL}/sitemap.xml\n`,
+    'utf8'
+  );
+  console.log(`Generated sitemap.xml and robots.txt for ${seo.SITE_URL}`);
 } finally {
   await vite.close();
 }

@@ -6,18 +6,20 @@ const ThemeContext = createContext({
   setTheme: () => {},
 });
 
+const getInitialTheme = () => {
+  if (typeof window === 'undefined') return 'dark';
+  try {
+    const saved = window.localStorage.getItem('yoann_dev_theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Ignore storage access restrictions
+  }
+  return document.documentElement.classList.contains('light') ? 'light' : 'dark';
+};
+
 export const ThemeProvider = ({ children }) => {
-  const [theme, setThemeState] = useState('dark');
-  const [themeReady, setThemeReady] = useState(false);
-  useEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem('yoann_dev_theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') setThemeState(savedTheme);
-    } catch {
-      // Ignore storage access restrictions
-    }
-    setThemeReady(true);
-  }, []);
+  const [theme, setThemeState] = useState(getInitialTheme);
+
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -27,12 +29,12 @@ export const ThemeProvider = ({ children }) => {
       root.classList.remove('dark');
       root.classList.add('light');
     }
-    if (themeReady) {
-      try { localStorage.setItem('yoann_dev_theme', theme); } catch {
-        // Ignore storage access restrictions
-      }
+    try {
+      window.localStorage.setItem('yoann_dev_theme', theme);
+    } catch {
+      // Ignore storage access restrictions
     }
-  }, [theme, themeReady]);
+  }, [theme]);
 
   const toggleTheme = () => {
     setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
@@ -56,4 +58,3 @@ export const useTheme = () => {
   }
   return context;
 };
-

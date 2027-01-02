@@ -5,35 +5,45 @@ export const SectionHeading = ({
   tag,
   title,
   subtitle,
-  align = 'center',
+  align = 'left',
   className = '',
+  action,
 }) => {
-  const alignment = {
-    left: 'text-left items-start',
-    center: 'text-center items-center',
-    right: 'text-right items-end',
-  };
+  const isCentered = align === 'center';
 
   return (
-    <div className={cn('flex flex-col mb-12 md:mb-16 max-w-3xl', align === 'center' ? 'mx-auto' : '', alignment[align], className)}>
-      {tag && (
-        <span className="inline-block text-xs uppercase tracking-widest font-mono text-blue-600 dark:text-blue-400 font-semibold mb-3 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900/60">
-          {tag}
-        </span>
+    <div
+      className={cn(
+        'mb-12 md:mb-16 flex flex-col gap-4',
+        isCentered ? 'items-center text-center max-w-3xl mx-auto' : 'md:flex-row md:items-end md:justify-between',
+        className
       )}
-      
-      {title && (
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight font-sans leading-tight">
+    >
+      <div className={cn(isCentered ? 'max-w-3xl' : 'max-w-2xl')}>
+        {tag && (
+          <div
+            className={cn(
+              'inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.18em] text-blue-700 dark:text-cyan-400 mb-3',
+              isCentered && 'justify-center'
+            )}
+          >
+            <span className="w-6 h-px bg-blue-700 dark:bg-cyan-400" aria-hidden="true" />
+            <span>{tag}</span>
+          </div>
+        )}
+
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-[50px] font-extrabold tracking-[-0.035em] leading-[1.06] text-slate-900 dark:text-white">
           {title}
         </h2>
-      )}
-      
-      {subtitle && (
-        <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 font-normal leading-relaxed">
-          {subtitle}
-        </p>
-      )}
+
+        {subtitle && (
+          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            {subtitle}
+          </p>
+        )}
+      </div>
+
+      {action && !isCentered && <div className="shrink-0">{action}</div>}
     </div>
   );
 };
-

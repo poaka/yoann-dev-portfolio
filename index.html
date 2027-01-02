@@ -2,25 +2,39 @@
 <html lang="fr" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=yd" />
+    <link rel="alternate icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('yoann_dev_theme');
+          var root = document.documentElement;
+          if (saved === 'light') {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          } else {
+            root.classList.add('dark');
+            root.classList.remove('light');
+          }
+        } catch (e) {}
+      })();
+    </script>
     
     <!-- SEO_HEAD_START -->
     <title>D&#233;veloppeur web et mobile &#224; Yaound&#233; | Yoann, Cameroun</title>
     <meta name="description" content="D&#233;veloppeur web et mobile &#224; Yaound&#233;, je con&#231;ois des sites et applications pour les entreprises au Cameroun. D&#233;couvrez mes projets, services et comp&#233;tences." />
     <meta name="author" content="POAKA KAMTO YOANN DARIL" />
-    <link rel="canonical" href="https://TON-DOMAINE.com/" />
+    <link rel="canonical" href="https://yoann-dev-portfolio.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="Yoann_DEV" />
     <meta property="og:title" content="D&#233;veloppeur web et mobile &#224; Yaound&#233; | Yoann, Cameroun" />
     <meta property="og:description" content="D&#233;veloppeur web et mobile &#224; Yaound&#233;, je con&#231;ois des sites et applications pour les entreprises au Cameroun. D&#233;couvrez mes projets, services et comp&#233;tences." />
-    <meta property="og:url" content="https://TON-DOMAINE.com/" />
-    <meta property="og:image" content="https://TON-DOMAINE.com/og-image.png" />
+    <meta property="og:url" content="https://yoann-dev-portfolio.vercel.app/" />
+    <meta property="og:image" content="https://yoann-dev-portfolio.vercel.app/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -28,12 +42,15 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="D&#233;veloppeur web et mobile &#224; Yaound&#233; | Yoann, Cameroun" />
     <meta name="twitter:description" content="D&#233;veloppeur web et mobile &#224; Yaound&#233;, je con&#231;ois des sites et applications pour les entreprises au Cameroun. D&#233;couvrez mes projets, services et comp&#233;tences." />
-    <meta name="twitter:image" content="https://TON-DOMAINE.com/og-image.png" />
+    <meta name="twitter:image" content="https://yoann-dev-portfolio.vercel.app/og-image.png" />
     <meta name="twitter:image:alt" content="Portfolio de Yoann, développeur web et mobile à Yaoundé, Cameroun" />
     <!-- SEO_HEAD_END -->
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-200">
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#050A14] dark:text-slate-100 antialiased selection:bg-cyan-400 selection:text-[#050A14] transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
