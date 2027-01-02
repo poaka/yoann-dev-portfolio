@@ -60,18 +60,24 @@ export const ContactSection = () => {
                 </div>
 
                 <h2
-                  className="font-extrabold tracking-[-0.035em] leading-[1.04] mb-5"
-                  style={{ fontSize: 'clamp(2.1rem, 4.5vw, 3.6rem)' }}
+                  className="font-display font-extrabold tracking-[-0.035em] leading-[1.03] mb-5"
+                  style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.85rem)' }}
                 >
                   {currentLang === 'fr' ? (
                     <>
                       Parlons de votre prochain{' '}
-                      <span className="text-cyan-400">produit</span>.
+                      <span className="font-serif italic font-normal text-cyan-400 pr-1">
+                        produit
+                      </span>
+                      .
                     </>
                   ) : (
                     <>
                       Let’s build your next{' '}
-                      <span className="text-cyan-400">product</span>.
+                      <span className="font-serif italic font-normal text-cyan-400 pr-1">
+                        product
+                      </span>
+                      .
                     </>
                   )}
                 </h2>

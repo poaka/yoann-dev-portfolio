@@ -32,7 +32,7 @@ export const SectionHeading = ({
           </div>
         )}
 
-        <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.03em] leading-[1.08] text-slate-900 dark:text-white">
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-[50px] font-extrabold tracking-[-0.035em] leading-[1.06] text-slate-900 dark:text-white">
           {title}
         </h2>
 

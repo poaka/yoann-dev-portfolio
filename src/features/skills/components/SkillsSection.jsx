@@ -156,7 +156,7 @@ export const SkillsSection = () => {
                 >
                   {tab.num}
                 </span>
-                <span className="text-sm sm:text-base font-bold tracking-tight">
+                <span className="font-display text-sm sm:text-base font-bold tracking-tight">
                   {tab.label[currentLang]}
                 </span>
               </button>
@@ -180,12 +180,19 @@ export const SkillsSection = () => {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {activeTab.items.map((item) => {
+              {activeTab.items.map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div
+                  <m.div
                     key={item.name}
-                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-[#050A14]/70 border border-slate-200/80 dark:border-[#1A2B4C]/80 hover:border-blue-600/40 dark:hover:border-cyan-400/40 transition-colors"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: idx * 0.045,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-[#050A14]/70 border border-slate-200/80 dark:border-[#1A2B4C]/80 hover:-translate-y-0.5 hover:border-blue-600/40 dark:hover:border-cyan-400/50 transition-all"
                   >
                     <div className="w-10 h-10 rounded-xl bg-blue-100/80 dark:bg-cyan-400/10 text-blue-700 dark:text-cyan-400 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
@@ -198,7 +205,7 @@ export const SkillsSection = () => {
                         {item.note[currentLang]}
                       </p>
                     </div>
-                  </div>
+                  </m.div>
                 );
               })}
             </div>

@@ -5,6 +5,7 @@ import { SeoMetadata } from '../shared/components/SeoMetadata';
 import { ThemeProvider } from './providers/ThemeProvider';
 import { I18nProvider } from './providers/I18nProvider';
 import { ScrollToTop } from '../shared/components/layout/ScrollToTop';
+import { ScrollProgress } from '../shared/components/ui/ScrollProgress';
 import { Navbar } from '../shared/components/layout/Navbar';
 import { Footer } from '../shared/components/layout/Footer';
 import { FloatingWhatsApp } from '../shared/components/layout/FloatingWhatsApp';
@@ -20,6 +21,7 @@ export default function App({ router: Router = BrowserRouter, location }) {
               <SeoMetadata />
               <ScrollToTop />
               <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900 dark:bg-[#050A14] dark:text-slate-100 selection:bg-cyan-400 selection:text-[#050A14] transition-colors duration-200">
+                <ScrollProgress />
                 <Navbar />
                 <a className="skip-link" href="#main-content">Aller au contenu principal</a>
                 <main id="main-content" tabIndex={-1} className="flex-grow pt-20">

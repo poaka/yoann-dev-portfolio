@@ -1,5 +1,5 @@
-import React from 'react';
-import { m } from 'framer-motion';
+import React, { useRef } from 'react';
+import { m, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowRight, MessageSquare, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { personalInfo, getWhatsAppLink } from '../../../shared/constants/personalInfo';
@@ -11,6 +11,14 @@ import { PortraitPlaceholder } from './PortraitPlaceholder';
 export const HeroSection = () => {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language?.startsWith('en') ? 'en' : 'fr';
+  const sectionRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const orbY = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   // Real, verifiable counters only
   const stats = [
@@ -32,14 +40,19 @@ export const HeroSection = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-grid-architect pt-10 pb-20 md:pt-16 md:pb-28 lg:pt-20 lg:pb-32">
-      {/* Subtle deep blue & cyan atmospheric lighting */}
-      <div
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-grid-architect pt-10 pb-20 md:pt-16 md:pb-28 lg:pt-20 lg:pb-32"
+    >
+      {/* Subtle deep blue & cyan atmospheric lighting with gentle scroll parallax */}
+      <m.div
         aria-hidden="true"
+        style={prefersReducedMotion ? undefined : { y: orbY }}
         className="hidden sm:block absolute -top-32 left-1/4 w-[520px] h-[520px] bg-blue-700/10 dark:bg-blue-600/15 rounded-full blur-[130px] pointer-events-none"
       />
-      <div
+      <m.div
         aria-hidden="true"
+        style={prefersReducedMotion ? undefined : { y: orbY }}
         className="hidden sm:block absolute top-1/3 right-0 w-[380px] h-[380px] bg-cyan-500/10 dark:bg-cyan-400/10 rounded-full blur-[120px] pointer-events-none"
       />
 
@@ -74,20 +87,24 @@ export const HeroSection = () => {
             <m.h1
               initial={{ y: 12 }}
               animate={{ y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="font-extrabold tracking-[-0.035em] leading-[1.06] text-slate-900 dark:text-white mb-6"
-              style={{ fontSize: 'clamp(2.25rem, 5.2vw, 4.35rem)' }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display font-extrabold tracking-[-0.035em] leading-[1.04] text-slate-900 dark:text-white mb-6"
+              style={{ fontSize: 'clamp(2.35rem, 5.4vw, 4.65rem)' }}
             >
               {currentLang === 'fr' ? (
                 <>
                   Yoann, développeur{' '}
-                  <span className="text-gradient-cyan">web et mobile</span>{' '}
+                  <span className="font-serif italic font-normal text-gradient-cyan pr-1">
+                    web et mobile
+                  </span>{' '}
                   à Yaoundé
                 </>
               ) : (
                 <>
                   Yoann,{' '}
-                  <span className="text-gradient-cyan">web and mobile</span>{' '}
+                  <span className="font-serif italic font-normal text-gradient-cyan pr-1">
+                    web and mobile
+                  </span>{' '}
                   developer
                 </>
               )}
@@ -156,11 +173,12 @@ export const HeroSection = () => {
             </div>
           </div>
 
-          {/* Right: Editorial Portrait */}
+          {/* Right: Editorial Portrait with gentle scroll parallax */}
           <m.div
-            initial={{ y: 14, scale: 0.98 }}
+            initial={{ y: 16, scale: 0.97 }}
             animate={{ y: 0, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            style={prefersReducedMotion ? undefined : { y: portraitY }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
             <PortraitPlaceholder />

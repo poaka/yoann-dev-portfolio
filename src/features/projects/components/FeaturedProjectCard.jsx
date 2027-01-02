@@ -86,7 +86,7 @@ export const FeaturedProjectCard = ({ project, index, total }) => {
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white mb-3">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-slate-900 dark:text-white mb-3">
                 <Link
                   to={`/projects/${project.id}`}
                   className="hover:text-blue-700 dark:hover:text-cyan-400 transition-colors"
