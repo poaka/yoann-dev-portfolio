@@ -21,9 +21,17 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
           <div className="md:col-span-5 space-y-4">
-            <Link to="/" aria-label="Yoann_DEV — Accueil" className="inline-flex">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.assign('/');
+              }}
+              aria-label="Yoann_DEV — Accueil"
+              className="inline-flex"
+            >
               <Logo size="md" />
-            </Link>
+            </a>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed">
               {personalInfo.title[currentLang]} — {personalInfo.city[currentLang]}.
             </p>

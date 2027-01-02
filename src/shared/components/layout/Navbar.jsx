@@ -58,14 +58,18 @@ export const Navbar = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Brand */}
-        <Link
-          to="/"
+        {/* Brand — clicking reloads home page */}
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            window.location.assign('/');
+          }}
           aria-label="Yoann_DEV — Accueil"
           className="rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
           <Logo size="md" />
-        </Link>
+        </a>
 
         {/* Desktop Nav with sliding hover pill */}
         <nav
