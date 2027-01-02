@@ -154,6 +154,36 @@
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
 }
 
+/* GPU-accelerated rotating gradient halo for portrait */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+  will-change: transform;
+}
+
+/* Soft ambient floating drift */
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
+}
+
+.animate-orb-drift {
+  animation: orb-drift 10s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Smooth hairline glass surface */
 .surface-card {
   background-color: var(--bg-surface);

@@ -38,7 +38,7 @@ export const ServicesSection = () => {
                 <article className="group flex flex-col justify-between h-full p-7 rounded-3xl bg-white dark:bg-[#0B1324] border border-slate-200 dark:border-[#1A2B4C] transition-all duration-300 hover:-translate-y-1 hover:border-blue-600/40 dark:hover:border-cyan-400/50">
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-11 h-11 rounded-xl bg-blue-100/80 dark:bg-cyan-400/10 text-blue-700 dark:text-cyan-400 flex items-center justify-center">
+                      <div className="w-11 h-11 rounded-xl bg-blue-100/80 dark:bg-cyan-400/10 text-blue-700 dark:text-cyan-400 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-6">
                         <Icon className="w-5 h-5" />
                       </div>
                       <span className="text-xs font-mono text-slate-400 dark:text-slate-500">

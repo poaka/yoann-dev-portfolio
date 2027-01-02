@@ -14,6 +14,7 @@ export const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState(null);
   const location = useLocation();
   const currentLang = i18n.language?.startsWith('en') ? 'en' : 'fr';
 
@@ -81,18 +82,27 @@ export const Navbar = () => {
           </span>
         </Link>
 
-        {/* Desktop Nav */}
+        {/* Desktop Nav with sliding hover pill */}
         <nav
           aria-label={currentLang === 'fr' ? 'Navigation principale' : 'Main navigation'}
-          className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/70 dark:bg-[#0B1324]/70 border border-slate-200/80 dark:border-[#1A2B4C] backdrop-blur-md"
+          onMouseLeave={() => setHoveredNav(null)}
+          className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/75 dark:bg-[#0B1324]/75 border border-slate-200/80 dark:border-[#1A2B4C] backdrop-blur-md"
         >
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={link.href}
-              className="px-4 py-1.5 rounded-full text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-[#111D35] transition-colors"
+              onMouseEnter={() => setHoveredNav(link.id)}
+              className="relative px-4 py-1.5 rounded-full text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-cyan-400 transition-colors"
             >
-              {t(link.labelKey)}
+              {hoveredNav === link.id && (
+                <m.span
+                  layoutId="navHoverPill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-slate-100 dark:bg-[#111D35] -z-10"
+                />
+              )}
+              <span className="relative z-10">{t(link.labelKey)}</span>
             </a>
           ))}
         </nav>

@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { m, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { Briefcase, GraduationCap, Download, Eye } from 'lucide-react';
 import { SectionHeading } from '../../../shared/components/ui/SectionHeading';
 import { MotionReveal } from '../../../shared/components/ui/MotionReveal';
@@ -9,6 +10,13 @@ import { resumeData } from '../data/resumeData';
 export const ResumeSection = () => {
   const { i18n } = useTranslation();
   const currentLang = i18n.language?.startsWith('en') ? 'en' : 'fr';
+  const timelineRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 80%', 'end 60%'],
+  });
+  const lineScaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
   const cvFrUrl = '/cv/POAKA_KAMTO_YOANN_DARIL_CV_FR.pdf';
   const cvEnUrl = '/cv/POAKA_KAMTO_YOANN_DARIL_CV_EN.pdf';
@@ -66,14 +74,35 @@ export const ResumeSection = () => {
               </h3>
             </div>
 
-            <ol className="relative border-l border-slate-200 dark:border-[#1A2B4C] pl-6 sm:pl-8 space-y-8">
+            <ol
+              ref={timelineRef}
+              className="relative pl-6 sm:pl-8 space-y-8"
+            >
+              {/* Static track line */}
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-2 bottom-2 w-px bg-slate-200 dark:bg-[#1A2B4C]"
+              />
+              {/* Scroll-drawn cyan progress line */}
+              <m.span
+                aria-hidden="true"
+                style={{
+                  scaleY: prefersReducedMotion ? 1 : lineScaleY,
+                  transformOrigin: 'top',
+                }}
+                className="absolute left-0 top-2 bottom-2 w-[2px] -ml-[0.5px] bg-gradient-to-b from-blue-600 via-cyan-400 to-sky-300"
+              />
               {resumeData.experience.map((item, idx) => (
-                <MotionReveal key={idx} delay={idx * 0.05} className="relative">
-                  <span
+                <MotionReveal key={idx} delay={idx * 0.06} className="relative">
+                  <m.span
                     aria-hidden="true"
-                    className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-blue-700 dark:bg-cyan-400 ring-4 ring-white dark:ring-[#08101E]"
+                    initial={{ scale: 0.6 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+                    className="absolute -left-[30px] sm:-left-[38px] top-1.5 w-3 h-3 rounded-full bg-blue-700 dark:bg-cyan-400 ring-4 ring-white dark:ring-[#08101E]"
                   />
-                  <div className="p-6 rounded-2xl bg-white dark:bg-[#0B1324] border border-slate-200 dark:border-[#1A2B4C]">
+                  <div className="p-6 rounded-2xl bg-white dark:bg-[#0B1324] border border-slate-200 dark:border-[#1A2B4C] hover:border-blue-600/40 dark:hover:border-cyan-400/50 transition-all hover:-translate-y-0.5">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <span className="text-xs font-mono font-semibold text-blue-700 dark:text-cyan-400">
                         {currentLang === 'en' ? item.periodEn : item.period}

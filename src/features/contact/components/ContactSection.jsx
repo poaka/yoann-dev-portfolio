@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { m } from 'framer-motion';
 import { MessageSquare, Mail, Copy, Check } from 'lucide-react';
 import { MotionReveal } from '../../../shared/components/ui/MotionReveal';
 import { Button } from '../../../shared/components/ui/Button';
@@ -101,13 +102,20 @@ export const ContactSection = () => {
                           key={item.id}
                           type="button"
                           onClick={() => setProjectType(item.id)}
-                          className={`min-h-10 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
+                          className={`relative min-h-10 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
                             isActive
-                              ? 'bg-cyan-400 text-[#050A14] border-cyan-400 font-semibold shadow-lg shadow-cyan-400/20'
+                              ? 'text-[#050A14] border-cyan-400 font-semibold'
                               : 'bg-white/5 text-slate-200 border-white/15 hover:border-cyan-400/60'
                           }`}
                         >
-                          {item.label[currentLang]}
+                          {isActive && (
+                            <m.span
+                              layoutId="contactTypePill"
+                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                              className="absolute inset-0 rounded-full bg-cyan-400 shadow-lg shadow-cyan-400/25 -z-0"
+                            />
+                          )}
+                          <span className="relative z-10">{item.label[currentLang]}</span>
                         </button>
                       );
                     })}

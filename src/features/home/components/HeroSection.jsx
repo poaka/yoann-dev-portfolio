@@ -44,16 +44,16 @@ export const HeroSection = () => {
       ref={sectionRef}
       className="relative overflow-hidden bg-grid-architect pt-10 pb-20 md:pt-16 md:pb-28 lg:pt-20 lg:pb-32"
     >
-      {/* Subtle deep blue & cyan atmospheric lighting with gentle scroll parallax */}
+      {/* Subtle deep blue & cyan atmospheric lighting with gentle scroll parallax + drift */}
       <m.div
         aria-hidden="true"
         style={prefersReducedMotion ? undefined : { y: orbY }}
-        className="hidden sm:block absolute -top-32 left-1/4 w-[520px] h-[520px] bg-blue-700/10 dark:bg-blue-600/15 rounded-full blur-[130px] pointer-events-none"
+        className="hidden sm:block absolute -top-32 left-1/4 w-[520px] h-[520px] bg-blue-700/15 dark:bg-blue-600/20 rounded-full blur-[130px] pointer-events-none animate-orb-drift"
       />
       <m.div
         aria-hidden="true"
         style={prefersReducedMotion ? undefined : { y: orbY }}
-        className="hidden sm:block absolute top-1/3 right-0 w-[380px] h-[380px] bg-cyan-500/10 dark:bg-cyan-400/10 rounded-full blur-[120px] pointer-events-none"
+        className="hidden sm:block absolute top-1/3 right-0 w-[380px] h-[380px] bg-cyan-500/10 dark:bg-cyan-400/15 rounded-full blur-[120px] pointer-events-none animate-orb-drift"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
