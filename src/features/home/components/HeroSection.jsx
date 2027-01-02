@@ -63,37 +63,44 @@ export const HeroSection = () => {
               </span>
             </div>
 
-            {/* Huge Display Headline with 1 accented word (opacity: 1 for instant LCP) */}
+            {/* Brand Title Pill */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-[#0B1324] border border-blue-200/80 dark:border-[#1A2B4C] mb-5">
+              <span className="text-[11px] sm:text-xs font-mono font-semibold tracking-wider text-blue-700 dark:text-cyan-400">
+                {personalInfo.brand} — {personalInfo.title[currentLang]}
+              </span>
+            </div>
+
+            {/* Huge Display Headline preserving exact wording */}
             <m.h1
               initial={{ y: 12 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="font-extrabold tracking-[-0.04em] leading-[1.02] text-slate-900 dark:text-white mb-6"
-              style={{ fontSize: 'clamp(2.55rem, 6vw, 5.15rem)' }}
+              className="font-extrabold tracking-[-0.035em] leading-[1.06] text-slate-900 dark:text-white mb-6"
+              style={{ fontSize: 'clamp(2.25rem, 5.2vw, 4.35rem)' }}
             >
               {currentLang === 'fr' ? (
                 <>
-                  Des produits web &amp; mobile{' '}
-                  <span className="text-gradient-cyan">fiables</span>.
+                  Yoann, développeur{' '}
+                  <span className="text-gradient-cyan">web et mobile</span>{' '}
+                  à Yaoundé
                 </>
               ) : (
                 <>
-                  Web &amp; mobile products built to{' '}
-                  <span className="text-gradient-cyan">last</span>.
+                  Yoann,{' '}
+                  <span className="text-gradient-cyan">web and mobile</span>{' '}
+                  developer
                 </>
               )}
             </m.h1>
 
-            {/* Concise 2-line pitch */}
+            {/* Exact Original Bio */}
             <m.p
               initial={{ y: 10 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mb-9"
+              className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mb-9"
             >
-              {currentLang === 'fr'
-                ? 'Je suis Yoann, ingénieur logiciel full-stack. Je conçois et déploie des applications React, Flutter et Node.js pensées pour durer.'
-                : 'I’m Yoann, a full-stack software engineer. I design and ship React, Flutter, and Node.js applications built for real-world use.'}
+              {personalInfo.bio[currentLang]}
             </m.p>
 
             {/* Primary 2 CTAs */}
