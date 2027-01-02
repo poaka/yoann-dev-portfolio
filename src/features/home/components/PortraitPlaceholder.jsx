@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   m,
@@ -10,14 +10,27 @@ import {
 import { Camera, RefreshCw } from 'lucide-react';
 import { personalInfo } from '../../../shared/constants/personalInfo';
 
+const CYCLE_DURATION_MS = 12000;
+
 export const PortraitPlaceholder = ({ className = '' }) => {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language?.startsWith('en') ? 'en' : 'fr';
   const [imageError, setImageError] = useState(false);
   const [photoStyle, setPhotoStyle] = useState('executive');
+  const [cycleKey, setCycleKey] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+
+  // Fallback timer synced with the 12s rotating border cycle
+  // (works even if tab animation events are throttled)
+  useEffect(() => {
+    if (prefersReducedMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setPhotoStyle((prev) => (prev === 'executive' ? 'casual' : 'executive'));
+    }, CYCLE_DURATION_MS);
+    return () => window.clearInterval(timer);
+  }, [cycleKey, prefersReducedMotion]);
 
   // 3D Mouse-Tracking Tilt Springs
   const mouseX = useMotionValue(0.5);
@@ -48,9 +61,15 @@ export const PortraitPlaceholder = ({ className = '' }) => {
     mouseY.set(0.5);
   };
 
-  const toggleStyle = () => {
+  const handleManualSwitch = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     setPhotoStyle((prev) => (prev === 'executive' ? 'casual' : 'executive'));
+    // Restart the 12s auto-switch cycle cleanly after a manual click
+    setCycleKey((k) => k + 1);
   };
+
+  const isExecutive = photoStyle === 'executive';
 
   return (
     <div
@@ -68,11 +87,7 @@ export const PortraitPlaceholder = ({ className = '' }) => {
           onMouseEnter={() => setIsHovered(true)}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          style={
-            prefersReducedMotion
-              ? undefined
-              : { rotateX, rotateY, transformStyle: 'preserve-3d' }
-          }
+          style={prefersReducedMotion ? undefined : { rotateX, rotateY }}
           className="relative"
         >
           {/* Ambient pulsing glow behind portrait */}
@@ -81,26 +96,26 @@ export const PortraitPlaceholder = ({ className = '' }) => {
             className="absolute -inset-5 bg-gradient-to-tr from-blue-700/35 via-cyan-500/20 to-sky-400/35 rounded-[2.5rem] blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none animate-orb-drift"
           />
 
-          {/* Rotating Conic Gradient Border Frame */}
+          {/* Rotating Conic Gradient Border Frame (12s = 1 full cycle) */}
           <div className="relative w-64 h-80 sm:w-80 sm:h-[400px] lg:w-[344px] lg:h-[436px] rounded-[1.85rem] p-[2px] overflow-hidden shadow-2xl shadow-blue-950/25 dark:shadow-black/60">
             <div
+              key={cycleKey}
               aria-hidden="true"
-              className="absolute -inset-[60%] animate-spin-slow bg-[conic-gradient(from_0deg,transparent_0deg,#2563eb_90deg,#22d3ee_180deg,transparent_270deg,#3b82f6_360deg)] opacity-75 group-hover:opacity-100 transition-opacity duration-500"
+              className="absolute -inset-[60%] animate-spin-slow bg-[conic-gradient(from_0deg,transparent_0deg,#2563eb_90deg,#22d3ee_180deg,transparent_270deg,#3b82f6_360deg)] opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
             />
 
             <div className="relative w-full h-full rounded-[1.72rem] bg-white dark:bg-[#0B1324] p-2 overflow-hidden">
               {!imageError ? (
                 <div className="relative w-full h-full rounded-[1.35rem] overflow-hidden bg-slate-900">
-                  {/* Stack both pictures so switching is instant, smooth, and 100% reliable */}
-                  <m.div
-                    initial={false}
-                    animate={{
-                      opacity: photoStyle === 'executive' ? 1 : 0,
-                      scale: photoStyle === 'executive' ? 1 : 1.04,
+                  {/* Photo 1: Studio / Executive */}
+                  <div
+                    aria-hidden={!isExecutive}
+                    style={{
+                      opacity: isExecutive ? 1 : 0,
+                      transform: isExecutive ? 'scale(1)' : 'scale(1.05)',
+                      zIndex: isExecutive ? 2 : 1,
                     }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    aria-hidden={photoStyle !== 'executive'}
-                    className="absolute inset-0 w-full h-full"
+                    className="absolute inset-0 w-full h-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
                   >
                     <picture className="block w-full h-full">
                       <source
@@ -119,22 +134,22 @@ export const PortraitPlaceholder = ({ className = '' }) => {
                             : `Portrait of ${personalInfo.name}, web and mobile developer`
                         }
                         onError={() => setImageError(true)}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                        className="w-full h-full object-cover object-top"
                         loading="eager"
                         fetchPriority="high"
                       />
                     </picture>
-                  </m.div>
+                  </div>
 
-                  <m.div
-                    initial={false}
-                    animate={{
-                      opacity: photoStyle === 'casual' ? 1 : 0,
-                      scale: photoStyle === 'casual' ? 1 : 1.04,
+                  {/* Photo 2: Casual */}
+                  <div
+                    aria-hidden={isExecutive}
+                    style={{
+                      opacity: isExecutive ? 0 : 1,
+                      transform: isExecutive ? 'scale(1.05)' : 'scale(1)',
+                      zIndex: isExecutive ? 1 : 2,
                     }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    aria-hidden={photoStyle !== 'casual'}
-                    className="absolute inset-0 w-full h-full"
+                    className="absolute inset-0 w-full h-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
                   >
                     <picture className="block w-full h-full">
                       <source
@@ -153,11 +168,11 @@ export const PortraitPlaceholder = ({ className = '' }) => {
                             : `Casual portrait of ${personalInfo.name}`
                         }
                         onError={() => setImageError(true)}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                        className="w-full h-full object-cover object-top"
                         loading="eager"
                       />
                     </picture>
-                  </m.div>
+                  </div>
 
                   {/* Dynamic Cursor Glossy Sheen */}
                   {!prefersReducedMotion && (
@@ -165,50 +180,17 @@ export const PortraitPlaceholder = ({ className = '' }) => {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
                       style={{
-                        opacity: isHovered ? 0.55 : 0,
+                        opacity: isHovered ? 0.5 : 0,
                         background: sheenBackground,
                       }}
                     />
                   )}
 
+                  {/* Bottom gradient vignette */}
                   <div className="absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-[#050A14]/80 via-[#050A14]/25 to-transparent pointer-events-none" />
 
-                  {/* Style Switch Button */}
-                  <m.button
-                    type="button"
-                    whileHover={{ scale: 1.07 }}
-                    whileTap={{ scale: 0.92 }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleStyle();
-                    }}
-                    title={t('hero.portraitToggleTitle')}
-                    aria-label={`${
-                      photoStyle === 'executive' ? t('hero.portraitStyleStudio') : t('hero.portraitStyleCasual')
-                    } — ${t('hero.portraitToggleTitle')}`}
-                    className="absolute top-3 right-3 z-30 pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050A14]/80 hover:bg-[#050A14] backdrop-blur-md border border-white/25 text-white text-[11px] font-mono shadow-lg cursor-pointer"
-                  >
-                    <m.span
-                      animate={{ rotate: photoStyle === 'executive' ? 0 : 180 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                      className="flex"
-                    >
-                      <RefreshCw className="w-3 h-3 text-cyan-400" />
-                    </m.span>
-                    <span>
-                      {photoStyle === 'executive'
-                        ? t('hero.portraitStyleStudio')
-                        : t('hero.portraitStyleCasual')}
-                    </span>
-                  </m.button>
-
                   {/* Floating Bottom Info Bar */}
-                  <m.div
-                    initial={{ y: 12, opacity: 0.85 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#050A14]/75 backdrop-blur-md border border-white/15 text-white shadow-lg"
-                  >
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#050A14]/75 backdrop-blur-md border border-white/15 text-white shadow-lg pointer-events-none">
                     <span className="flex items-center gap-2 text-xs font-medium">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                       <span>{personalInfo.city[currentLang]}</span>
@@ -216,12 +198,12 @@ export const PortraitPlaceholder = ({ className = '' }) => {
                     <span className="text-[11px] font-mono text-cyan-300 font-semibold">
                       {t('hero.experienceShort')}
                     </span>
-                  </m.div>
+                  </div>
                 </div>
               ) : (
                 <div className="w-full h-full rounded-[1.35rem] bg-slate-50 dark:bg-[#050A14] flex flex-col items-center justify-center p-6 text-center">
                   <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-700 to-cyan-500 flex items-center justify-center text-white text-2xl font-extrabold font-mono mb-4">
-                    YP
+                    Yd
                   </div>
                   <span className="font-bold text-slate-900 dark:text-white">{personalInfo.brand}</span>
                   <div className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
@@ -232,6 +214,30 @@ export const PortraitPlaceholder = ({ className = '' }) => {
               )}
             </div>
           </div>
+
+          {/* Style Switch Button — OUTSIDE overflow-hidden & preserve-3d so clicks always work */}
+          {!imageError && (
+            <button
+              type="button"
+              onClick={handleManualSwitch}
+              title={t('hero.portraitToggleTitle')}
+              aria-label={`${
+                isExecutive ? t('hero.portraitStyleStudio') : t('hero.portraitStyleCasual')
+              } — ${t('hero.portraitToggleTitle')}`}
+              className="absolute top-5 right-5 z-40 pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050A14]/85 hover:bg-[#050A14] backdrop-blur-md border border-cyan-400/40 text-white text-[11px] font-mono shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              <RefreshCw
+                className={`w-3 h-3 text-cyan-400 transition-transform duration-500 ${
+                  isExecutive ? 'rotate-0' : 'rotate-180'
+                }`}
+              />
+              <span>
+                {isExecutive
+                  ? t('hero.portraitStyleStudio')
+                  : t('hero.portraitStyleCasual')}
+              </span>
+            </button>
+          )}
         </m.div>
       </m.div>
     </div>
