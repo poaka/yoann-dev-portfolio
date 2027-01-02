@@ -8,6 +8,7 @@ import { getWhatsAppLink } from '../../constants/personalInfo';
 import { useTheme } from '../../../app/providers/ThemeProvider';
 import { LANG_STORAGE_KEY } from '../../../app/providers/i18n';
 import { Button } from '../ui/Button';
+import { Logo } from '../ui/Logo';
 
 export const Navbar = () => {
   const { t, i18n } = useTranslation();
@@ -60,26 +61,10 @@ export const Navbar = () => {
         {/* Brand */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 group rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          aria-label="Yoann_DEV — Accueil"
+          className="rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
-          <div className="relative w-9 h-9 rounded-full overflow-hidden border border-blue-600/30 dark:border-cyan-400/40 bg-gradient-to-br from-blue-700 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-xs shrink-0 transition-transform duration-200 group-hover:scale-105">
-            <picture>
-              <source type="image/avif" srcSet="/avatar-80.avif 80w" sizes="36px" />
-              <img
-                src="/avatar.webp"
-                width={400}
-                height={400}
-                alt="POAKA KAMTO YOANN DARIL"
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-            </picture>
-          </div>
-          <span className="font-extrabold text-base tracking-tight text-slate-900 dark:text-white">
-            Yoann<span className="text-blue-700 dark:text-cyan-400">_DEV</span>
-          </span>
+          <Logo size="md" />
         </Link>
 
         {/* Desktop Nav with sliding hover pill */}

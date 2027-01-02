@@ -5,6 +5,7 @@ import { ArrowUp, MessageSquare, Mail } from 'lucide-react';
 import { personalInfo, getWhatsAppLink } from '../../constants/personalInfo';
 import { navLinks } from '../../constants/navLinks';
 import { SocialLinksBar } from '../ui/SocialLinksBar';
+import { Logo } from '../ui/Logo';
 
 export const Footer = () => {
   const { t, i18n } = useTranslation();
@@ -20,10 +21,8 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
           <div className="md:col-span-5 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2 font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
-              <span>
-                Yoann<span className="text-blue-700 dark:text-cyan-400">_DEV</span>
-              </span>
+            <Link to="/" aria-label="Yoann_DEV — Accueil" className="inline-flex">
+              <Logo size="md" />
             </Link>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed">
               {personalInfo.title[currentLang]} — {personalInfo.city[currentLang]}.

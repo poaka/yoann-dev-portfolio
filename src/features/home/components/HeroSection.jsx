@@ -6,6 +6,7 @@ import { personalInfo, getWhatsAppLink } from '../../../shared/constants/persona
 import { projectsData } from '../../projects/data/projectsData';
 import { Button } from '../../../shared/components/ui/Button';
 import { AnimatedCounter } from '../../../shared/components/ui/AnimatedCounter';
+import { WordReveal } from '../../../shared/components/ui/WordReveal';
 import { PortraitPlaceholder } from './PortraitPlaceholder';
 
 export const HeroSection = () => {
@@ -83,42 +84,38 @@ export const HeroSection = () => {
               </span>
             </div>
 
-            {/* Huge Display Headline preserving exact wording */}
-            <m.h1
-              initial={{ y: 12 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-extrabold tracking-[-0.035em] leading-[1.04] text-slate-900 dark:text-white mb-6"
+            {/* Huge Display Headline — Word-by-word reveal preserving exact wording */}
+            <h1
+              className="font-display font-extrabold tracking-[-0.035em] leading-[1.06] text-slate-900 dark:text-white mb-6"
               style={{ fontSize: 'clamp(2.35rem, 5.4vw, 4.65rem)' }}
             >
-              {currentLang === 'fr' ? (
-                <>
-                  Yoann, développeur{' '}
-                  <span className="font-serif italic font-normal text-gradient-cyan pr-1">
-                    web et mobile
-                  </span>{' '}
-                  à Yaoundé
-                </>
-              ) : (
-                <>
-                  Yoann,{' '}
-                  <span className="font-serif italic font-normal text-gradient-cyan pr-1">
-                    web and mobile
-                  </span>{' '}
-                  developer
-                </>
-              )}
-            </m.h1>
+              <WordReveal
+                key={`h1-${currentLang}`}
+                as="span"
+                text={
+                  currentLang === 'fr'
+                    ? 'Yoann, développeur web et mobile à Yaoundé'
+                    : 'Yoann, web and mobile developer'
+                }
+                accentWords={currentLang === 'fr' ? [2, 3, 4] : [1, 2, 3]}
+                accentClassName="font-serif italic font-normal text-gradient-cyan"
+                delay={0.15}
+                stagger={0.18}
+                duration={0.75}
+                className="inline"
+              />
+            </h1>
 
-            {/* Exact Original Bio */}
-            <m.p
-              initial={{ y: 10 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            {/* Exact Original Bio — Slow word-by-word reveal */}
+            <WordReveal
+              key={`bio-${currentLang}`}
+              as="p"
+              text={personalInfo.bio[currentLang]}
+              delay={1.35}
+              stagger={0.055}
+              duration={0.55}
               className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mb-9"
-            >
-              {personalInfo.bio[currentLang]}
-            </m.p>
+            />
 
             {/* Primary 2 CTAs */}
             <m.div
