@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, m } from 'framer-motion';
 import { Menu, X, Sun, Moon, Globe, MessageSquare } from 'lucide-react';
 import { navLinks } from '../../constants/navLinks';
 import { getWhatsAppLink } from '../../constants/personalInfo';
@@ -13,31 +14,27 @@ export const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [hoveredLink, setHoveredLink] = useState(null);
   const location = useLocation();
-
   const currentLang = i18n.language?.startsWith('en') ? 'en' : 'fr';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 16);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
-    const handleKeyDown = (event) => {
+    const onKeyDown = (event) => {
       if (event.key === 'Escape') setMobileMenuOpen(false);
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
 
   const toggleLanguage = () => {
@@ -54,19 +51,19 @@ export const Navbar = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || mobileMenuOpen
-          ? 'bg-white/95 dark:bg-[#060913]/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-black/5'
-          : 'bg-transparent'
+          ? 'bg-white/90 dark:bg-[#050A14]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-[#1A2B4C]/80'
+          : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand Wordmark & Official Avatar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        {/* Brand */}
         <Link
           to="/"
-          className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl p-1"
+          className="flex items-center gap-2.5 group rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
-          <div className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-blue-500/40 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white font-mono font-bold text-base shadow-md shadow-blue-600/30 group-hover:scale-105 transition-transform">
+          <div className="relative w-9 h-9 rounded-full overflow-hidden border border-blue-600/30 dark:border-cyan-400/40 bg-gradient-to-br from-blue-700 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-xs shrink-0 transition-transform duration-200 group-hover:scale-105">
             <picture>
-              <source type="image/avif" srcSet="/avatar-80.avif 80w" sizes="40px" />
+              <source type="image/avif" srcSet="/avatar-80.avif 80w" sizes="36px" />
               <img
                 src="/avatar.webp"
                 width={400}
@@ -79,159 +76,122 @@ export const Navbar = () => {
               />
             </picture>
           </div>
-          <div className="flex flex-col">
-            <span className="font-extrabold text-base tracking-tight font-sans text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
-              Yoann<span className="text-blue-700 dark:text-blue-400">_DEV</span>
-            </span>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 -mt-0.5">
-              Full-Stack
-            </span>
-          </div>
+          <span className="font-extrabold text-base tracking-tight text-slate-900 dark:text-white">
+            Yoann<span className="text-blue-700 dark:text-cyan-400">_DEV</span>
+          </span>
         </Link>
 
-        {/* Desktop Navigation Links with animated hover pill */}
+        {/* Desktop Nav */}
         <nav
-          className="hidden lg:flex items-center gap-1 xl:gap-2 px-3 py-1.5 rounded-2xl bg-slate-100/60 dark:bg-[#0D1527]/60 border border-slate-200/60 dark:border-slate-800/60 backdrop-blur-md"
-          onMouseLeave={() => setHoveredLink(null)}
+          aria-label={currentLang === 'fr' ? 'Navigation principale' : 'Main navigation'}
+          className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/70 dark:bg-[#0B1324]/70 border border-slate-200/80 dark:border-[#1A2B4C] backdrop-blur-md"
         >
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={link.href}
-              onMouseEnter={() => setHoveredLink(link.id)}
-              className="relative text-xs uppercase tracking-wider font-mono px-3.5 py-1.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors duration-150"
+              className="px-4 py-1.5 rounded-full text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-[#111D35] transition-colors"
             >
-              {hoveredLink === link.id && (
-                <div
-                  className="absolute inset-0 bg-white dark:bg-[#152238] rounded-xl shadow-sm -z-10 border border-slate-200 dark:border-slate-700/60"
-                />
-              )}
-              <span>{t(link.labelKey)}</span>
+              {t(link.labelKey)}
             </a>
           ))}
         </nav>
 
-        {/* Right Action Items: Lang + Theme + WhatsApp CTA */}
-        <div className="hidden sm:flex items-center gap-3">
-          {/* Language Switcher */}
+        {/* Controls */}
+        <div className="flex items-center gap-2">
           <button
             onClick={toggleLanguage}
             aria-label={`${currentLang === 'fr' ? 'EN' : 'FR'} — ${t('nav.toggleLang')}`}
             title={t('common.switchLang')}
-            className="flex items-center gap-1.5 text-xs font-mono font-semibold px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 text-slate-700 dark:text-slate-300 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="flex min-h-10 min-w-10 items-center justify-center gap-1.5 text-xs font-mono font-semibold px-3 rounded-full border border-slate-200 dark:border-[#1A2B4C] hover:border-blue-600 dark:hover:border-cyan-400/70 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-blue-500" />
+            <Globe className="w-3.5 h-3.5 text-blue-700 dark:text-cyan-400" />
             <span>{currentLang === 'fr' ? 'EN' : 'FR'}</span>
           </button>
 
-          {/* Theme Switcher */}
           <button
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? t('common.themeLight') : t('common.themeDark')}
             title={theme === 'dark' ? t('common.themeLight') : t('common.themeDark')}
-            className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 text-slate-700 dark:text-slate-300 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="flex min-h-10 min-w-10 items-center justify-center rounded-full border border-slate-200 dark:border-[#1A2B4C] hover:border-blue-600 dark:hover:border-cyan-400/70 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <Sun className="w-4 h-4 text-cyan-300" />
             ) : (
-              <Moon className="w-4 h-4 text-blue-600" />
+              <Moon className="w-4 h-4 text-blue-700" />
             )}
           </button>
 
-          {/* Direct WhatsApp Call to Action */}
           <a
             href={getWhatsAppLink(currentLang)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex"
+            className="hidden md:inline-flex ml-1"
           >
-            <Button
-              variant="whatsapp"
-              size="sm"
-              icon={MessageSquare}
-              className="rounded-xl font-mono text-xs shadow-emerald-500/15"
-            >
+            <Button variant="whatsapp" size="sm" icon={MessageSquare}>
               {t('nav.letsTalk')}
             </Button>
           </a>
-        </div>
-
-        {/* Mobile Quick Controls & Hamburger Button */}
-        <div className="flex sm:hidden items-center gap-2">
-          <button
-            onClick={toggleLanguage}
-            aria-label={`${currentLang === 'fr' ? 'EN' : 'FR'} — ${t('nav.toggleLang')}`}
-            className="flex min-h-11 min-w-11 items-center justify-center gap-1 text-xs font-mono font-semibold px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300"
-          >
-            <Globe className="w-3.5 h-3.5 text-blue-500" />
-            <span>{currentLang === 'fr' ? 'EN' : 'FR'}</span>
-          </button>
 
           <button
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? t('common.themeLight') : t('common.themeDark')}
-            className="min-h-11 min-w-11 p-2 rounded-xl border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300"
-          >
-            {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-400" />
-            ) : (
-              <Moon className="w-4 h-4 text-blue-600" />
-            )}
-          </button>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={t('nav.toggleMenu')}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
-            className="min-h-11 min-w-11 p-2 rounded-xl border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-200"
+            className="lg:hidden flex min-h-10 min-w-10 items-center justify-center rounded-full border border-slate-200 dark:border-[#1A2B4C] text-slate-800 dark:text-slate-100 cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation with smooth entrance */}
+      {/* Mobile Drawer */}
+      <AnimatePresence>
         {mobileMenuOpen && (
-          <div
+          <m.div
             id="mobile-navigation"
-            className="sm:hidden overflow-hidden bg-white/95 dark:bg-[#060913]/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 px-6 py-6 shadow-2xl"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden bg-white/95 dark:bg-[#050A14]/95 backdrop-blur-2xl border-b border-slate-200 dark:border-[#1A2B4C] px-5 py-5 shadow-xl"
           >
-            <nav className="flex flex-col gap-1.5">
+            <nav className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <a
                   key={link.id}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-11 flex items-center text-sm font-semibold font-sans py-2.5 px-3.5 rounded-xl text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#111C33] hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  className="min-h-11 flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#0B1324] hover:text-blue-700 dark:hover:text-cyan-400 transition-colors"
                 >
-                  {t(link.labelKey)}
+                  <span>{t(link.labelKey)}</span>
                 </a>
               ))}
+              <Link
+                to="/projects"
+                onClick={() => setMobileMenuOpen(false)}
+                className="min-h-11 flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold text-blue-700 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-[#0B1324] transition-colors"
+              >
+                <span>{currentLang === 'fr' ? 'Tous les projets' : 'All projects'}</span>
+              </Link>
             </nav>
 
-            <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-              <button
-                onClick={toggleLanguage}
-                className="flex min-h-11 items-center gap-2 text-xs font-mono font-semibold px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#0D1527] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100"
-              >
-                <Globe className="w-4 h-4 text-blue-500" />
-                <span>{t('common.switchLang')}</span>
-              </button>
-
+            <div className="mt-4 pt-4 border-t border-slate-200 dark:border-[#1A2B4C]">
               <a
                 href={getWhatsAppLink(currentLang)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
+                className="block"
               >
-                <Button variant="whatsapp" size="sm" icon={MessageSquare}>
-                  {t('nav.letsTalk')}
+                <Button variant="whatsapp" size="md" icon={MessageSquare} className="w-full">
+                  {t('hero.ctaTalk')}
                 </Button>
               </a>
             </div>
-          </div>
+          </m.div>
         )}
+      </AnimatePresence>
     </header>
   );
 };

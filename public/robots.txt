@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://TON-DOMAINE.com/sitemap.xml
-
+Sitemap: https://yoann-dev-portfolio.vercel.app/sitemap.xml

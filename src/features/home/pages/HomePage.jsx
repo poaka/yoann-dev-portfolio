@@ -1,25 +1,25 @@
 import React from 'react';
 import { HeroSection } from '../components/HeroSection';
-import { AboutSection } from '../../about/components/AboutSection';
-import { SkillsSection } from '../../skills/components/SkillsSection';
+import { TechMarquee } from '../components/TechMarquee';
 import { ProjectsSection } from '../../projects/components/ProjectsSection';
+import { SkillsSection } from '../../skills/components/SkillsSection';
 import { ServicesSection } from '../../services/components/ServicesSection';
 import { ResumeSection } from '../../resume/components/ResumeSection';
-import { BlogSection } from '../../blog/components/BlogSection';
 import { TestimonialsSection } from '../../testimonials/components/TestimonialsSection';
+import { BlogSection } from '../../blog/components/BlogSection';
 import { ContactSection } from '../../contact/components/ContactSection';
 
 export const HomePage = () => {
   return (
     <div className="flex flex-col w-full">
       <HeroSection />
-      <AboutSection />
-      <SkillsSection />
+      <TechMarquee />
       <ProjectsSection />
+      <SkillsSection />
       <ServicesSection />
       <ResumeSection />
-      <BlogSection />
       <TestimonialsSection />
+      <BlogSection />
       <ContactSection />
     </div>
   );

@@ -1,96 +1,80 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LayoutGrid, Globe, Smartphone, Github, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SectionHeading } from '../../../shared/components/ui/SectionHeading';
 import { MotionReveal } from '../../../shared/components/ui/MotionReveal';
 import { Button } from '../../../shared/components/ui/Button';
-import { ProjectCard } from './ProjectCard';
+import { FeaturedProjectCard } from './FeaturedProjectCard';
 import { projectsData } from '../data/projectsData';
-import { personalInfo } from '../../../shared/constants/personalInfo';
 
 export const ProjectsSection = () => {
-  const { t } = useTranslation();
-  const [filter, setFilter] = useState('all');
+  const { i18n } = useTranslation();
+  const currentLang = i18n.language?.startsWith('en') ? 'en' : 'fr';
 
-  const filterTabs = [
-    { id: 'all', label: t('projects.filterAll'), icon: LayoutGrid },
-    { id: 'web', label: t('projects.filterWeb'), icon: Globe },
-    { id: 'mobile', label: t('projects.filterMobile'), icon: Smartphone },
-  ];
-
-  const filteredProjects = projectsData.filter((project) => {
-    if (filter === 'all') return true;
-    return project.category === filter && !project.isConcept;
-  });
+  // Top 5 flagship projects with real screenshots
+  const featuredProjects = projectsData.filter((project) => Boolean(project.image)).slice(0, 5);
+  const remainingCount = projectsData.length - featuredProjects.length;
 
   return (
-    <section id="projects" className="py-24 bg-white dark:bg-[#070B14] relative transition-colors duration-200">
+    <section id="projects" className="py-24 md:py-32 relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <MotionReveal>
           <SectionHeading
-            tag={t('projects.sectionTag')}
-            title={t('projects.title')}
-            subtitle={t('projects.subtitle')}
-            align="center"
+            tag={currentLang === 'fr' ? 'Sélection' : 'Selected work'}
+            title={
+              currentLang === 'fr'
+                ? 'Projets phares.'
+                : 'Featured projects.'
+            }
+            subtitle={
+              currentLang === 'fr'
+                ? 'Cinq réalisations concrètes livrées avec vraies captures, code source et liens de démonstration.'
+                : 'Five real-world products shipped with live screenshots, source code, and demos.'
+            }
+            action={
+              <Link to="/projects">
+                <Button variant="outline" size="md" icon={ArrowRight} iconPosition="right">
+                  {currentLang === 'fr'
+                    ? `Voir les ${projectsData.length} projets`
+                    : `View all ${projectsData.length} projects`}
+                </Button>
+              </Link>
+            }
           />
         </MotionReveal>
 
-        {/* Filter Pills with Framer Motion Spring */}
-        <div className="flex items-center justify-center flex-wrap gap-2 mb-14">
-          {filterTabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = filter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setFilter(tab.id)}
-                className={`relative flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium transition-colors cursor-pointer z-10 ${
-                  isActive
-                    ? 'text-white'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                {isActive && (
-                  <div
-                    className="absolute inset-0 bg-blue-600 rounded-xl shadow-lg shadow-blue-600/30 -z-10"
-                  />
-                )}
-                <Icon className="w-4 h-4" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
+        {/* Stacked showcase */}
+        <div className="flex flex-col gap-8 lg:gap-10">
+          {featuredProjects.map((project, index) => (
+            <FeaturedProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              total={featuredProjects.length}
+            />
+          ))}
         </div>
 
-        {/* Animated Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, idx) => (
-              <div
-                key={project.id}
-              >
-                <ProjectCard project={project} />
-              </div>
-            ))}
-        </div>
-
-        {/* Bottom CTA to Full GitHub Profile */}
-        <MotionReveal className="mt-14 flex justify-center">
-          <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              variant="outline"
-              size="lg"
-              icon={Github}
-              iconPosition="left"
-              className="font-mono"
-            >
-              <span>{t('projects.allGithubCta')}</span>
-              <ArrowUpRight className="w-4 h-4 ml-1" />
+        {/* Archive CTA */}
+        <MotionReveal className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0B1324] border border-slate-200 dark:border-[#1A2B4C]">
+          <div>
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              {currentLang === 'fr'
+                ? `Et ${remainingCount} autres projets à explorer`
+                : `Plus ${remainingCount} more projects to explore`}
+            </h3>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              {currentLang === 'fr'
+                ? 'AgroLink Full-Stack, AgroLink CM, TaskFlow et Job-App Locator sur une page dédiée.'
+                : 'AgroLink Full-Stack, AgroLink CM, TaskFlow, and Job-App Locator on a dedicated page.'}
+            </p>
+          </div>
+          <Link to="/projects" className="shrink-0 w-full sm:w-auto">
+            <Button variant="primary" size="md" icon={ArrowRight} iconPosition="right" className="w-full sm:w-auto">
+              {currentLang === 'fr' ? 'Explorer tous les projets' : 'Browse all projects'}
             </Button>
-          </a>
+          </Link>
         </MotionReveal>
       </div>
     </section>
