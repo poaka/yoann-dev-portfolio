@@ -20,7 +20,7 @@ export default function App({ router: Router = BrowserRouter, location }) {
             <Router {...(location ? { location } : {})}>
               <SeoMetadata />
               <ScrollToTop />
-              <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900 dark:bg-[#050A14] dark:text-slate-100 selection:bg-cyan-400 selection:text-[#050A14] transition-colors duration-200">
+              <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900 dark:bg-[#050A14] dark:text-slate-100 selection:bg-cyan-400 selection:text-[#050A14]">
                 <ScrollProgress />
                 <Navbar />
                 <a className="skip-link" href="#main-content">Aller au contenu principal</a>
