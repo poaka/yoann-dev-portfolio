@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LayoutGrid, Globe, Smartphone, Sparkles, Github, ArrowUpRight } from 'lucide-react';
+import { LayoutGrid, Globe, Smartphone, Github, ArrowUpRight } from 'lucide-react';
 import { SectionHeading } from '../../../shared/components/ui/SectionHeading';
 import { MotionReveal } from '../../../shared/components/ui/MotionReveal';
 import { Button } from '../../../shared/components/ui/Button';
@@ -16,12 +16,10 @@ export const ProjectsSection = () => {
     { id: 'all', label: t('projects.filterAll'), icon: LayoutGrid },
     { id: 'web', label: t('projects.filterWeb'), icon: Globe },
     { id: 'mobile', label: t('projects.filterMobile'), icon: Smartphone },
-    { id: 'concepts', label: t('projects.filterConcepts'), icon: Sparkles },
   ];
 
   const filteredProjects = projectsData.filter((project) => {
     if (filter === 'all') return true;
-    if (filter === 'concepts') return project.isConcept;
     return project.category === filter && !project.isConcept;
   });
 

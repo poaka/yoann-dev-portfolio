@@ -2,8 +2,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   MapPin,
-  TrendingUp,
-  ShoppingBag,
   Briefcase,
   Sprout,
   CheckSquare,
@@ -348,105 +346,7 @@ export const ProjectMockup = ({ project, size = 'card' }) => {
     );
   }
 
-  // 6. Concept: SaaS Analytics Dashboard
-  if (project.id === 'saas-analytics-dashboard') {
-    return (
-      <div
-        className={`relative w-full ${heightClass} bg-gradient-to-br from-[#0D1527] to-[#060913] p-4 flex flex-col justify-center overflow-hidden rounded-t-2xl`}
-      >
-        <div className="relative w-full h-full bg-slate-950 rounded-xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden">
-          <div className="h-7 bg-slate-900 border-b border-slate-800 px-3 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-red-500/80" />
-              <span className="w-2 h-2 rounded-full bg-amber-500/80" />
-              <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
-            </div>
-            <span className="text-[9px] font-mono text-slate-400">{project.displayUrl}</span>
-            <div className="w-4" />
-          </div>
-
-          <div className="p-3.5 flex-1 bg-gradient-to-b from-[#0E1626] to-[#070B14] flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
-                <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
-                <span className="text-xs font-bold font-sans text-white">
-                  {currentLang === 'fr' ? 'Télémétrie Revenus' : 'Revenue Telemetry'}
-                </span>
-              </div>
-              <span className="text-[9px] font-mono text-emerald-400 font-bold">+28.4% MRR</span>
-            </div>
-
-            <div className="flex items-end gap-1.5 h-16 pt-2 pb-1 px-2 bg-slate-900/60 rounded-lg border border-slate-800">
-              {[40, 65, 50, 85, 70, 95, 60, 80, 100].map((h, i) => (
-                <div
-                  key={i}
-                  className="flex-1 bg-blue-500/35 hover:bg-blue-500 rounded-t transition-all"
-                  style={{ height: `${h}%` }}
-                />
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between text-[8px] text-slate-500 font-mono">
-              <span>{currentLang === 'fr' ? 'Analytique interactive' : 'Interactive Telemetry'}</span>
-              <span className="text-blue-400">Live WebSockets</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // 7. Concept: E-commerce Platform
-  if (project.id === 'ecommerce-platform') {
-    return (
-      <div
-        className={`relative w-full ${heightClass} bg-gradient-to-br from-[#0D1527] to-[#060913] p-4 flex flex-col justify-center overflow-hidden rounded-t-2xl`}
-      >
-        <div className="relative w-full h-full bg-slate-950 rounded-xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden">
-          <div className="h-7 bg-slate-900 border-b border-slate-800 px-3 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-red-500/80" />
-              <span className="w-2 h-2 rounded-full bg-amber-500/80" />
-              <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
-            </div>
-            <span className="text-[9px] font-mono text-slate-400">{project.displayUrl}</span>
-            <ShoppingBag className="w-3 h-3 text-blue-400" />
-          </div>
-
-          <div className="p-3.5 flex-1 bg-gradient-to-b from-[#0E1626] to-[#070B14] flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white">
-                {currentLang === 'fr' ? 'Catalogue & Panier' : 'Storefront & Cart'}
-              </span>
-              <span className="text-[8px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">
-                {currentLang === 'fr' ? 'Concept UX' : 'UX Concept'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2 my-2">
-              {[1, 2, 3].map((item) => (
-                <div
-                  key={item}
-                  className="p-2 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5"
-                >
-                  <div className="w-full h-6 rounded bg-blue-500/15 border border-blue-500/20" />
-                  <div className="w-3/4 h-1.5 rounded bg-slate-700" />
-                  <div className="w-1/2 h-1.5 rounded bg-emerald-500/40" />
-                </div>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between text-[8px] text-slate-500 font-mono">
-              <span>{currentLang === 'fr' ? 'Paiement Mobile Money & Carte' : 'Card & Mobile Money Checkout'}</span>
-              <span className="text-emerald-400 font-bold">Fast UI</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // 8. Concept: Business Management System & Default Fallback
+  // Default Fallback
   return (
     <div
       className={`relative w-full ${heightClass} bg-gradient-to-br from-[#0D1527] to-[#060913] p-4 flex flex-col justify-center overflow-hidden rounded-t-2xl`}
